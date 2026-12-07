@@ -1,97 +1,181 @@
 {
-  "weekLabel": "semana del 30 de noviembre al 7 de diciembre",
-  "date": "2026-12-07",
-  "generatedAt": "2026-11-30T22:15:08.572583+00:00",
+  "weekLabel": "semana del 7 al 14 de diciembre",
+  "date": "2026-12-14",
+  "generatedAt": "2026-12-07T22:40:32.521029+00:00",
   "songs": [
     {
-      "title": "Counting Worms",
-      "artist": "Knocked Loose",
-      "plays": "6 reproducciones",
-      "videoId": "RAFjdaobUk0",
-      "src": "https://www.youtube.com/watch?v=RAFjdaobUk0",
-      "cover": "https://yt3.googleusercontent.com/yQ-PD6V_xzLqAHN5E0QBbydIgJTDCvS9xxLeg-4NAvabnP7QykxTy8aB14FyubTGhyoH8NziU7ftugoI=w120-h120-l90-rj",
-      "external": true
-    },
-    {
-      "title": "Atrevia",
-      "artist": "Easykid",
-      "plays": "5 reproducciones",
-      "videoId": "1U4_XhN6MIY",
-      "src": "https://www.youtube.com/watch?v=1U4_XhN6MIY",
-      "cover": "https://yt3.googleusercontent.com/ZM2phYgf1TMSj6tJ8eOJ7udK_4EMArpnfszj4HRw-0yMLBKJ0Un1dNygxJBb3FeIscaA_qrc-M3lL70r=w120-h120-l90-rj",
-      "external": true
-    },
-    {
-      "title": "Hive Mind (con Denzel Curry)",
-      "artist": "Knocked Loose",
+      "title": "D>E>A>T>H>M>E>T>A>L",
+      "artist": "Panchiko",
       "plays": "4 reproducciones",
-      "videoId": "G05DVprnriw",
-      "src": "https://www.youtube.com/watch?v=G05DVprnriw",
-      "cover": "https://yt3.googleusercontent.com/_loaJUpyxJhpfjfjqBVKYuvl8rmGadHgUe56autuUUFpy6c4kwi3Rv3LMlT7DaPh9IA0vKxEilLzxipi=w120-h120-l90-rj",
+      "videoId": "3dPvWnEpJJI",
+      "src": "https://www.youtube.com/watch?v=3dPvWnEpJJI",
+      "cover": "https://yt3.googleusercontent.com/nIqm9vljlMGZ8AbKrJx1CLlhiEeUUV_h2S4OtzI0T3VZ--6zf1OnAVVtMsfvZOiUNeQfMY2rxIBOGc8=w120-h120-l90-rj",
       "external": true
     },
     {
-      "title": "Muck",
-      "artist": "Annie DiRusso",
-      "plays": "4 reproducciones",
-      "videoId": "QlRH2nShk_A",
-      "src": "https://www.youtube.com/watch?v=QlRH2nShk_A",
-      "cover": "https://yt3.googleusercontent.com/Wyn9exyfEMGCgEoribBkwB-oH2V4hC0p1FFQrkc2gKiAhWxc-xbTNnJnaOAsNlGXLkQA8usjSsz5fo9cMQ=w120-h120-l90-rj",
-      "external": true
-    },
-    {
-      "title": "Black & Blue (2026 Repented)",
-      "artist": "Bring Me The Horizon",
+      "title": "EL MANICOMIO",
+      "artist": "Metrika",
       "plays": "3 reproducciones",
-      "videoId": "P1mAv_Qwl8I",
-      "src": "https://www.youtube.com/watch?v=P1mAv_Qwl8I",
-      "cover": "https://yt3.googleusercontent.com/ma6sAXGMVmVUlJUqD5zrhGWlbaTqbel4WDbgjY2xOUOyNE7Yy1ftfBHrU0sJZ10DrHe4pK3CEOo_mqwN=w120-h120-l90-rj",
+      "videoId": "oHLhMMIzNQM",
+      "src": "https://www.youtube.com/watch?v=oHLhMMIzNQM",
+      "cover": "https://yt3.googleusercontent.com/RBr70ItWwZ0wwlwNXH4S_mPa-yYqEhp1Csl1XUP6x_IQ9qRhwbiaEuluYGsd8-ov7sQgg2skTRLH_Rs=w120-h120-l90-rj",
+      "external": true
+    },
+    {
+      "title": "Circle With Me",
+      "artist": "Spiritbox",
+      "plays": "3 reproducciones",
+      "videoId": "MdqaAXrcBv4",
+      "src": "https://www.youtube.com/watch?v=MdqaAXrcBv4",
+      "cover": "https://yt3.googleusercontent.com/SnvEEGF5TRb4KUf5_sv6hzgZzOuBSETNfy_WvoqnWkZgBnmDb63SbaH9mnLZc06kXyiHdrIygegFi39a=w120-h120-l90-rj",
+      "external": true
+    },
+    {
+      "title": "DIg It",
+      "artist": "Bring Me The Horizon",
+      "plays": "2 reproducciones",
+      "videoId": "RVU_StuP_ks",
+      "src": "https://www.youtube.com/watch?v=RVU_StuP_ks",
+      "cover": "https://yt3.googleusercontent.com/4DME7r7QWjUVOGb-ZxOBV8PAXBWhD7Ujcu1KwUd5dyn22Nurz9FdSSp8ONozJPbFiITEZgEe6NmkHjwJ=w120-h120-l90-rj",
       "external": true
     }
   ],
   "artists": [
     {
+      "artist": "Bad Omens",
+      "time": "56 minutos",
+      "src": "https://www.youtube.com/watch?v=AyNsPBQguEA",
+      "cover": "https://lh3.googleusercontent.com/ls0eOZYTrMDaS44I6JU1Axd2iC8qiPj0YUw7T6IFnXrY_sAL8LuwAvnC_TDnwG_qP19dVjUe8ns2YA=w544-h544-p-l90-rj",
+      "external": true,
+      "videoId": "AyNsPBQguEA"
+    },
+    {
+      "artist": "Metrika",
+      "time": "42 minutos",
+      "src": "https://www.youtube.com/watch?v=oHLhMMIzNQM",
+      "cover": "https://yt3.googleusercontent.com/fSU0BaKA3pDKomoURNIFDFDYr-dMZXqGKC_Oe6HedMpWLJ2hzeg3o3MwZuh8kTRFPFDZ9yYe5K0=w544-h544-l90-rj-dcrTWIzZkJ",
+      "external": true,
+      "videoId": "oHLhMMIzNQM"
+    },
+    {
       "artist": "Bring Me The Horizon",
-      "time": "3 horas",
+      "time": "47 minutos",
       "src": "https://www.youtube.com/watch?v=UonVoc65dx8",
       "cover": "https://yt3.googleusercontent.com/YgsyFk3KZHvI5cYtcGOcWYwbpu_GJc-IbPeWyF_Xzy2JIDwL1cPefog1szowNlvuIJ-_OkpoyWOYxhg=w544-h544-p-l90-rj",
       "external": true,
       "videoId": "UonVoc65dx8"
     },
     {
+      "artist": "Pierce The Veil",
+      "time": "40 minutos",
+      "src": "https://www.youtube.com/watch?v=vn4yZ5PC3JY",
+      "cover": "https://yt3.googleusercontent.com/waACidzFj1aopPp_ZU27HtiImAN_3t21J8q9TJzA625Vfh728xJvfSUBbrfni7MAIqTKP0KvS1322nI=w544-h544-p-l90-rj",
+      "external": true,
+      "videoId": "vn4yZ5PC3JY"
+    },
+    {
       "artist": "Easykid",
-      "time": "1 hora",
-      "src": "https://www.youtube.com/watch?v=1U4_XhN6MIY",
+      "time": "27 minutos",
+      "src": "https://www.youtube.com/watch?v=Bf0nb4tUt4c",
       "cover": "https://yt3.googleusercontent.com/ZjXiN4s2DLnsfAA60bPx4TOctz5dzGtjfaE9hOgxu-DJxbt8aqLWYnfS8ueNUiWvofUy2lRpBw=w544-h544-l90-rj",
       "external": true,
-      "videoId": "1U4_XhN6MIY"
-    },
-    {
-      "artist": "Metrika",
-      "time": "53 minutos",
-      "src": "https://www.youtube.com/watch?v=IgaZL0roo5Y",
-      "cover": "https://yt3.googleusercontent.com/srB3NYEM_AJdJ1prj8C6m4fMeklQJacZLNMBDLPM5kV5EiTFnV_2UGuJIhSzBvOGfnow2I6Jaw=w544-h544-l90-rj-dcEUaO6x0J",
-      "external": true,
-      "videoId": "IgaZL0roo5Y"
-    },
-    {
-      "artist": "Bad Omens",
-      "time": "1 hora",
-      "src": "https://www.youtube.com/watch?v=okjhm81mMh0",
-      "cover": "https://lh3.googleusercontent.com/ls0eOZYTrMDaS44I6JU1Axd2iC8qiPj0YUw7T6IFnXrY_sAL8LuwAvnC_TDnwG_qP19dVjUe8ns2YA=w544-h544-p-l90-rj",
-      "external": true,
-      "videoId": "okjhm81mMh0"
-    },
-    {
-      "artist": "Knocked Loose",
-      "time": "34 minutos",
-      "src": "https://www.youtube.com/watch?v=RAFjdaobUk0",
-      "cover": "https://lh3.googleusercontent.com/H6wPD4a0iX8XQlgILaGAqEx1Koq8eP4trfwym2QeS9jw9GVS0fDivEZ-hIHZwtkenSjk3t5IvwR8wQ0=w544-h544-p-l90-rj",
-      "external": true,
-      "videoId": "RAFjdaobUk0"
+      "videoId": "Bf0nb4tUt4c"
     }
   ],
   "pastWeeks": [
+    {
+      "label": "semana del 30 de noviembre al 7 de diciembre",
+      "date": "2026-12-07",
+      "songs": [
+        {
+          "title": "Counting Worms",
+          "artist": "Knocked Loose",
+          "plays": "6 reproducciones",
+          "videoId": "RAFjdaobUk0",
+          "src": "https://www.youtube.com/watch?v=RAFjdaobUk0",
+          "cover": "https://yt3.googleusercontent.com/yQ-PD6V_xzLqAHN5E0QBbydIgJTDCvS9xxLeg-4NAvabnP7QykxTy8aB14FyubTGhyoH8NziU7ftugoI=w120-h120-l90-rj",
+          "external": true
+        },
+        {
+          "title": "Atrevia",
+          "artist": "Easykid",
+          "plays": "5 reproducciones",
+          "videoId": "1U4_XhN6MIY",
+          "src": "https://www.youtube.com/watch?v=1U4_XhN6MIY",
+          "cover": "https://yt3.googleusercontent.com/ZM2phYgf1TMSj6tJ8eOJ7udK_4EMArpnfszj4HRw-0yMLBKJ0Un1dNygxJBb3FeIscaA_qrc-M3lL70r=w120-h120-l90-rj",
+          "external": true
+        },
+        {
+          "title": "Hive Mind (con Denzel Curry)",
+          "artist": "Knocked Loose",
+          "plays": "4 reproducciones",
+          "videoId": "G05DVprnriw",
+          "src": "https://www.youtube.com/watch?v=G05DVprnriw",
+          "cover": "https://yt3.googleusercontent.com/_loaJUpyxJhpfjfjqBVKYuvl8rmGadHgUe56autuUUFpy6c4kwi3Rv3LMlT7DaPh9IA0vKxEilLzxipi=w120-h120-l90-rj",
+          "external": true
+        },
+        {
+          "title": "Muck",
+          "artist": "Annie DiRusso",
+          "plays": "4 reproducciones",
+          "videoId": "QlRH2nShk_A",
+          "src": "https://www.youtube.com/watch?v=QlRH2nShk_A",
+          "cover": "https://yt3.googleusercontent.com/Wyn9exyfEMGCgEoribBkwB-oH2V4hC0p1FFQrkc2gKiAhWxc-xbTNnJnaOAsNlGXLkQA8usjSsz5fo9cMQ=w120-h120-l90-rj",
+          "external": true
+        },
+        {
+          "title": "Black & Blue (2026 Repented)",
+          "artist": "Bring Me The Horizon",
+          "plays": "3 reproducciones",
+          "videoId": "P1mAv_Qwl8I",
+          "src": "https://www.youtube.com/watch?v=P1mAv_Qwl8I",
+          "cover": "https://yt3.googleusercontent.com/ma6sAXGMVmVUlJUqD5zrhGWlbaTqbel4WDbgjY2xOUOyNE7Yy1ftfBHrU0sJZ10DrHe4pK3CEOo_mqwN=w120-h120-l90-rj",
+          "external": true
+        }
+      ],
+      "artists": [
+        {
+          "artist": "Bring Me The Horizon",
+          "time": "3 horas",
+          "src": "https://www.youtube.com/watch?v=UonVoc65dx8",
+          "cover": "https://yt3.googleusercontent.com/YgsyFk3KZHvI5cYtcGOcWYwbpu_GJc-IbPeWyF_Xzy2JIDwL1cPefog1szowNlvuIJ-_OkpoyWOYxhg=w544-h544-p-l90-rj",
+          "external": true,
+          "videoId": "UonVoc65dx8"
+        },
+        {
+          "artist": "Easykid",
+          "time": "1 hora",
+          "src": "https://www.youtube.com/watch?v=1U4_XhN6MIY",
+          "cover": "https://yt3.googleusercontent.com/ZjXiN4s2DLnsfAA60bPx4TOctz5dzGtjfaE9hOgxu-DJxbt8aqLWYnfS8ueNUiWvofUy2lRpBw=w544-h544-l90-rj",
+          "external": true,
+          "videoId": "1U4_XhN6MIY"
+        },
+        {
+          "artist": "Metrika",
+          "time": "53 minutos",
+          "src": "https://www.youtube.com/watch?v=IgaZL0roo5Y",
+          "cover": "https://yt3.googleusercontent.com/srB3NYEM_AJdJ1prj8C6m4fMeklQJacZLNMBDLPM5kV5EiTFnV_2UGuJIhSzBvOGfnow2I6Jaw=w544-h544-l90-rj-dcEUaO6x0J",
+          "external": true,
+          "videoId": "IgaZL0roo5Y"
+        },
+        {
+          "artist": "Bad Omens",
+          "time": "1 hora",
+          "src": "https://www.youtube.com/watch?v=okjhm81mMh0",
+          "cover": "https://lh3.googleusercontent.com/ls0eOZYTrMDaS44I6JU1Axd2iC8qiPj0YUw7T6IFnXrY_sAL8LuwAvnC_TDnwG_qP19dVjUe8ns2YA=w544-h544-p-l90-rj",
+          "external": true,
+          "videoId": "okjhm81mMh0"
+        },
+        {
+          "artist": "Knocked Loose",
+          "time": "34 minutos",
+          "src": "https://www.youtube.com/watch?v=RAFjdaobUk0",
+          "cover": "https://lh3.googleusercontent.com/H6wPD4a0iX8XQlgILaGAqEx1Koq8eP4trfwym2QeS9jw9GVS0fDivEZ-hIHZwtkenSjk3t5IvwR8wQ0=w544-h544-p-l90-rj",
+          "external": true,
+          "videoId": "RAFjdaobUk0"
+        }
+      ]
+    },
     {
       "label": "semana del 23 al 30 de noviembre",
       "date": "2026-11-30",
@@ -1112,99 +1196,6 @@
           "cover": "https://lh3.googleusercontent.com/ls0eOZYTrMDaS44I6JU1Axd2iC8qiPj0YUw7T6IFnXrY_sAL8LuwAvnC_TDnwG_qP19dVjUe8ns2YA=w544-h544-p-l90-rj",
           "external": true,
           "videoId": "AyNsPBQguEA"
-        }
-      ]
-    },
-    {
-      "label": "semana del 15 al 22 de septiembre",
-      "date": "2026-09-22",
-      "songs": [
-        {
-          "title": "TOTO DE LOCA",
-          "artist": "Metrika",
-          "plays": "9 reproducciones",
-          "videoId": "IgaZL0roo5Y",
-          "src": "https://www.youtube.com/watch?v=IgaZL0roo5Y",
-          "cover": "https://yt3.googleusercontent.com/-u4u49UiUSE3IoovFzTxLOwCBgohlO6quLIUlE4LvOFzGXqD6uc_upBqT42CeWpGvXlst3oWnzG_dUPK=w120-h120-l90-rj",
-          "external": true
-        },
-        {
-          "title": "Bruce Wayne",
-          "artist": "Easykid",
-          "plays": "6 reproducciones",
-          "videoId": "uhXEepVeJ8c",
-          "src": "https://www.youtube.com/watch?v=uhXEepVeJ8c",
-          "cover": "https://yt3.googleusercontent.com/brvZPOfImFJPANfbawVLGKNpnIc_P40N5P3CW--6d5lQrjI9_BvLQUNjj8fGWZ6eMdxuR_Jrmvu5D8nTIw=w120-h120-l90-rj",
-          "external": true
-        },
-        {
-          "title": "Ego Death At A Bachelorette Party",
-          "artist": "Hayley Williams",
-          "plays": "5 reproducciones",
-          "videoId": "TRCRapkCF8E",
-          "src": "https://www.youtube.com/watch?v=TRCRapkCF8E",
-          "cover": "https://yt3.googleusercontent.com/OG6kB5buZzyfgUSGIFEQiQAv5hf3B_lw5jCwwzrKpxNN1ieuuUeT0Nf25o_wekIyHFc7TuRF2IQrJQse=w120-h120-l90-rj",
-          "external": true
-        },
-        {
-          "title": "LAS PLÁSTICAS",
-          "artist": "Metrika",
-          "plays": "5 reproducciones",
-          "videoId": "8IC-v6kWGQI",
-          "src": "https://www.youtube.com/watch?v=8IC-v6kWGQI",
-          "cover": "https://yt3.googleusercontent.com/slhtvI42zSJFpfymBMt7dUfydamWfEU52TY5xh2-ATT2ZgzzGx2A6rnDZqPmYLps12khciRUPJS5W44G=w120-h120-l90-rj",
-          "external": true
-        },
-        {
-          "title": "Doomed",
-          "artist": "Bring Me The Horizon",
-          "plays": "4 reproducciones",
-          "videoId": "5Oc0ja19_GU",
-          "src": "https://www.youtube.com/watch?v=5Oc0ja19_GU",
-          "cover": "https://yt3.googleusercontent.com/af_jQ-T0nTfQPVpTV7xJSN6FKrSI6fTju7X3-KSB8pmDpXHG7DxQ3KsLSifNnCzs_ETxQ9a13ukCJqNs=w120-h120-l90-rj",
-          "external": true
-        }
-      ],
-      "artists": [
-        {
-          "artist": "Bring Me The Horizon",
-          "time": "3 horas",
-          "src": "https://www.youtube.com/watch?v=UonVoc65dx8",
-          "cover": "https://yt3.googleusercontent.com/YgsyFk3KZHvI5cYtcGOcWYwbpu_GJc-IbPeWyF_Xzy2JIDwL1cPefog1szowNlvuIJ-_OkpoyWOYxhg=w544-h544-p-l90-rj",
-          "external": true,
-          "videoId": "UonVoc65dx8"
-        },
-        {
-          "artist": "Easykid",
-          "time": "1 hora",
-          "src": "https://www.youtube.com/watch?v=uhXEepVeJ8c",
-          "cover": "https://yt3.googleusercontent.com/9_sE4WDIWdfB57N_GIaUd8dOqkRqNHuCHdJ0Un71hC4yUovXexyv9rzBmonk3onlaMx_shcuX4JGgHUp=w544-h544-l90-rj",
-          "external": true,
-          "videoId": "uhXEepVeJ8c"
-        },
-        {
-          "artist": "Bad Omens",
-          "time": "1 hora",
-          "src": "https://www.youtube.com/watch?v=AyNsPBQguEA",
-          "cover": "https://lh3.googleusercontent.com/ls0eOZYTrMDaS44I6JU1Axd2iC8qiPj0YUw7T6IFnXrY_sAL8LuwAvnC_TDnwG_qP19dVjUe8ns2YA=w544-h544-p-l90-rj",
-          "external": true,
-          "videoId": "AyNsPBQguEA"
-        },
-        {
-          "artist": "Metrika",
-          "time": "1 hora",
-          "src": "https://www.youtube.com/watch?v=IgaZL0roo5Y",
-          "cover": "https://yt3.googleusercontent.com/3CZxn8RdVMxid-dt1E33kf9UmpojSOLmW2ZEvWD0mH2xHjZ9nJkSLSO2RfrXU9evD47zTdT3RI8=w544-h544-l90-rj",
-          "external": true,
-          "videoId": "IgaZL0roo5Y"
-        },
-        {
-          "artist": "Face",
-          "time": "59 minutos",
-          "src": "https://www.youtube.com/watch?v=ZjqknX8d7_s",
-          "cover": "https://yt3.googleusercontent.com/oPviG6rkOnKqTu0dilvZI2hYuEiPpzpRMhpSYnhad1PqAiBfhVdmQn_bY8q1waCCD4oj-5kP=w544-h544-l90-rj",
-          "external": true,
-          "videoId": "ZjqknX8d7_s"
         }
       ]
     }
