@@ -619,64 +619,59 @@ function drawRepublicaDetails(t){
  ctx.restore();
 }
 function drawAuto2(x,y,color,reverse=false){
- // Perfil lateral: los vehículos circulan por la avenida frente a las fachadas.
- const w=46,h=20,rect=(xx,yy,ww,hh,col)=>{ctx.fillStyle=col;ctx.fillRect(xx,yy,ww,hh);};
+ // Auto compacto de ciudad: perfil lateral, proporcionado y sin carrocería alargada.
+ const w=36,rect=(xx,yy,ww,hh,col)=>{ctx.fillStyle=col;ctx.fillRect(xx,yy,ww,hh);};
  ctx.save();ctx.translate(x+(reverse?w:0),y);ctx.scale(reverse?-1:1,1);
- // Contacto con el suelo y ruedas en el borde inferior de la carrocería.
- rect(5,17,w-10,1.5,'rgba(12,15,16,.25)');
- for(const wx of [10,33]){
-  ctx.fillStyle='#202425';ctx.beginPath();ctx.arc(wx,15.5,3.6,0,Math.PI*2);ctx.fill();
-  ctx.fillStyle='#8a8c85';ctx.beginPath();ctx.arc(wx,15.5,1.55,0,Math.PI*2);ctx.fill();
-  ctx.fillStyle='#414744';ctx.beginPath();ctx.arc(wx,15.5,.65,0,Math.PI*2);ctx.fill();
+ // Neumáticos pequeños, claramente bajo los pasos de rueda.
+ for(const wx of [9,27]){
+  ctx.fillStyle='#202323';ctx.beginPath();ctx.arc(wx,14.5,3.1,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#777d78';ctx.beginPath();ctx.arc(wx,14.5,1.25,0,Math.PI*2);ctx.fill();
  }
- // Carrocería de perfil, con techo, capó y parabrisas inclinado.
- ctx.fillStyle='#262a2a';ctx.beginPath();ctx.moveTo(2,8);ctx.lineTo(8,3);ctx.quadraticCurveTo(12,1,20,1);ctx.lineTo(34,1);ctx.quadraticCurveTo(38,1,40,5);ctx.lineTo(44,8);ctx.lineTo(45,14);ctx.lineTo(43,16);ctx.lineTo(3,16);ctx.lineTo(1,13);ctx.closePath();ctx.fill();
- ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(3,8);ctx.lineTo(9,4);ctx.quadraticCurveTo(13,2,20,2);ctx.lineTo(33,2);ctx.quadraticCurveTo(37,2,39,6);ctx.lineTo(43,9);ctx.lineTo(43,14);ctx.lineTo(4,14);ctx.lineTo(3,12);ctx.closePath();ctx.fill();
- // Ventanas laterales en una banda continua y parabrisas frontal.
- rect(10,4,23,6,'#263940');rect(11,5,9,4,'#526b70');rect(21,5,11,4,'#465e64');
- ctx.fillStyle='#263940';ctx.beginPath();ctx.moveTo(35,4);ctx.lineTo(38,5);ctx.lineTo(42,9);ctx.lineTo(42,11);ctx.lineTo(35,10);ctx.closePath();ctx.fill();
- rect(4,9,4,3,'#34474c');rect(5,10,2,1,'#61777a');
- // Puerta, moldura, manillas y luces discretas.
- rect(23,10,1,4,'#333c3d');rect(25,11,1,2,'#b8b19a');rect(3,13,39,1,'#343b3a');
- rect(43,10,2,2,'#e1c98d');rect(1,10,2,2,'#9b554c');
+ // Hatchback corto: capó, cabina y maletero en una sola silueta.
+ ctx.fillStyle='#292d2c';ctx.beginPath();ctx.moveTo(1,10);ctx.lineTo(4,7);ctx.lineTo(10,3);ctx.quadraticCurveTo(12,2,17,2);ctx.lineTo(24,2);ctx.quadraticCurveTo(28,2,30,6);ctx.lineTo(34,9);ctx.lineTo(35,13);ctx.lineTo(33,15);ctx.lineTo(3,15);ctx.lineTo(1,13);ctx.closePath();ctx.fill();
+ ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(2,10);ctx.lineTo(5,7);ctx.lineTo(11,4);ctx.quadraticCurveTo(13,3,17,3);ctx.lineTo(24,3);ctx.quadraticCurveTo(27,3,29,7);ctx.lineTo(33,10);ctx.lineTo(33,13);ctx.lineTo(3,13);ctx.closePath();ctx.fill();
+ // Dos ventanas, parabrisas inclinado y una línea de puerta.
+ rect(10,5,8,4,'#31464b');rect(19,5,8,4,'#40575a');
+ rect(29,7,3,4,'#263b40');rect(28,10,1,3,'#c2b79b');
+ rect(3,11,2,2,'#a65b4d');rect(33,10,2,2,'#dfc58e');
+ rect(7,12,23,1,'rgba(24,29,28,.6)');
  ctx.restore();
 }
 function drawMicro(x,y){
- // Bus urbano de Santiago, perfil lateral y librea Red Movilidad:
- // carrocería blanca, banda de ventanas oscura y faldón rojo.
- const w=82,rect=(xx,yy,ww,hh,col)=>{ctx.fillStyle=col;ctx.fillRect(xx,yy,ww,hh);};
+ // Bus rígido RED de Santiago: rojo dominante, banda de cristales negra
+ // y zócalo blanco. Vista lateral, como el resto del tránsito de la avenida.
+ const w=92,rect=(xx,yy,ww,hh,col)=>{ctx.fillStyle=col;ctx.fillRect(xx,yy,ww,hh);};
  ctx.save();ctx.translate(x,y);
- // Sombra fina directamente bajo el chasis: ruedas apoyadas en el asfalto.
- rect(5,23,w-10,1.5,'rgba(12,15,16,.28)');
- for(const wx of [15,66]){
-  ctx.fillStyle='#202425';ctx.beginPath();ctx.arc(wx,21,4.1,0,Math.PI*2);ctx.fill();
-  ctx.fillStyle='#92938b';ctx.beginPath();ctx.arc(wx,21,1.8,0,Math.PI*2);ctx.fill();
-  ctx.fillStyle='#454b49';ctx.beginPath();ctx.arc(wx,21,.8,0,Math.PI*2);ctx.fill();
+ // Dos ruedas grandes bajo la carrocería, no flotando junto a ella.
+ for(const wx of [17,75]){
+  ctx.fillStyle='#202323';ctx.beginPath();ctx.arc(wx,25,4.2,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#92958d';ctx.beginPath();ctx.arc(wx,25,1.8,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#4b514d';ctx.beginPath();ctx.arc(wx,25,.7,0,Math.PI*2);ctx.fill();
  }
- // Silueta de bus rígido, techo casi plano y frente corto a la derecha.
- ctx.fillStyle='#25292a';ctx.beginPath();ctx.moveTo(2,7);ctx.quadraticCurveTo(3,3,8,3);ctx.lineTo(69,3);ctx.quadraticCurveTo(76,3,79,8);ctx.lineTo(80,18);ctx.lineTo(3,18);ctx.closePath();ctx.fill();
- ctx.fillStyle='#e5e3d9';ctx.beginPath();ctx.moveTo(3,7);ctx.quadraticCurveTo(4,4,8,4);ctx.lineTo(68,4);ctx.quadraticCurveTo(74,4,77,8);ctx.lineTo(78,16);ctx.lineTo(4,16);ctx.closePath();ctx.fill();
- // Franja superior negra y ventanas altas, como los buses urbanos actuales.
- rect(8,5,58,7,'#202c31');
- for(let i=0;i<5;i++){
-  const wx=10+i*10.7;
-  rect(wx,6,9,5,i===4?'#425960':'#50666b');
-  rect(wx+1,6,1,4,'rgba(202,207,193,.2)');
+ // Silueta de bus urbano alto, techo recto y frente suavemente inclinado.
+ ctx.fillStyle='#242829';ctx.beginPath();ctx.moveTo(2,7);ctx.lineTo(5,3);ctx.lineTo(12,2);ctx.lineTo(79,2);ctx.quadraticCurveTo(87,2,89,9);ctx.lineTo(90,21);ctx.lineTo(3,21);ctx.closePath();ctx.fill();
+ // Carrocería roja continua: no es una van blanca con una franja roja.
+ rect(4,4,81,17,'#c93632');rect(7,3,72,2,'#a92e2b');
+ // Banda acristalada oscura superior y ventanas de pasajeros.
+ rect(8,6,65,9,'#202d32');
+ for(let i=0;i<6;i++){
+  const wx=10+i*10.1;
+  rect(wx,7,8.7,6,i===5?'#43595e':'#526a6d');
+  rect(wx+1,7,1,4,'rgba(221,222,207,.18)');
  }
- // Puerta delantera acristalada y parabrisas con inclinación.
- rect(62,5,5,10,'#25383e');rect(63,6,3,8,'#536d72');
- ctx.fillStyle='#25383e';ctx.beginPath();ctx.moveTo(68,5);ctx.lineTo(74,7);ctx.lineTo(76,14);ctx.lineTo(68,14);ctx.closePath();ctx.fill();
- rect(69,6,1,6,'#6d8585');
- // Faldón rojo característico, con paneles de puertas y señalética mínima.
- rect(4,13,73,3,'#c83d37');rect(25,13,1,3,'#9d302d');rect(62,13,1,3,'#9d302d');
- rect(5,16,72,1,'#a9a69b');
- // Marca y número de recorrido como pequeñas manchas legibles, no texto decorativo.
- ctx.fillStyle='#fff8e9';ctx.font='bold 4px sans-serif';ctx.textAlign='center';ctx.fillText('red',40,15.5);ctx.textAlign='left';
- // Luces y parachoques frontales/traseros.
- rect(77,9,2,2,'#f0d9a0');rect(2,9,2,2,'#bd5a50');rect(78,15,2,2,'#d6d0bd');
+ // Puerta de pasajeros de dos hojas y sus marcos oscuros.
+ rect(72,6,9,14,'#202b30');rect(73,7,3,7,'#526a6d');rect(77,7,3,7,'#465e62');
+ rect(76,7,1,12,'#171f23');rect(73,15,7,4,'#b93430');
+ // Parabrisas delantero y pequeño letrero de recorrido sobre el frente.
+ rect(82,5,5,13,'#1e2a30');rect(83,6,3,8,'#52696d');
+ rect(76,3,10,2,'#20282b');rect(78,3,6,1,'#e0c98c');
+ // Zócalo blanco/gris y paragolpes: rasgo visible de la librea RED.
+ rect(4,19,84,2,'#e0dfd6');rect(5,21,82,1,'#9a9a91');
+ rect(88,11,2,3,'#e4d5aa');rect(2,11,2,3,'#a94b45');
+ // Espejo exterior y unión de paneles, en escala de sprite.
+ rect(86,5,3,2,'#252d30');rect(25,16,1,3,'#922c29');
  ctx.restore();
 }
-
 function drawParadaMicro(b, highlighted) {
   ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.fillRect(b.x + 2, b.y + 26, 16, 3);
   ctx.fillStyle = '#0d1420'; ctx.fillRect(b.x + 8, b.y, 3, 26);
