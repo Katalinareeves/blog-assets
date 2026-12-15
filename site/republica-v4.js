@@ -673,15 +673,32 @@ function drawMicro(x,y){
  ctx.restore();
 }
 function drawParadaMicro(b, highlighted) {
-  ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.fillRect(b.x + 2, b.y + 26, 16, 3);
-  ctx.fillStyle = '#0d1420'; ctx.fillRect(b.x + 8, b.y, 3, 26);
-  ctx.fillStyle = highlighted ? '#8fdba0' : '#4fd8ff'; ctx.fillRect(b.x - 4, b.y - 12, 28, 12);
-  ctx.font = '5px "Press Start 2P",monospace'; ctx.fillStyle = '#0a0e17'; ctx.textAlign = 'center';
-  ctx.fillText('MICRO', b.x + 10, b.y - 4); ctx.textAlign = 'left';
-  if (highlighted && Math.sin(performance.now() / 200) > 0.3) {
-    ctx.font = '9px monospace'; ctx.fillStyle = '#fff'; ctx.textAlign = 'center';
-    ctx.fillText('!', b.x + 10, b.y - 18); ctx.textAlign = 'left';
+  // Señal de paradero sobria, integrada al mobiliario urbano de República.
+  const panelX=b.x-2, panelY=b.y-14;
+  ctx.save();
+  // Sombra y poste metálico.
+  ctx.fillStyle='rgba(20,24,22,.24)';ctx.fillRect(b.x+1,b.y+27,34,3);
+  ctx.fillStyle='#39433e';ctx.fillRect(b.x+15,b.y-1,3,29);
+  ctx.fillStyle='#73766b';ctx.fillRect(b.x+15,b.y,1,26);
+  ctx.fillStyle='#333b36';ctx.fillRect(b.x+11,b.y+26,11,2);
+  // Placa clara con franja roja y marco oscuro; sin neón ni tipografía arcade.
+  ctx.fillStyle='#303b36';ctx.fillRect(panelX-1,panelY-1,36,19);
+  ctx.fillStyle=isNight?'#c4bca8':'#e2ddca';ctx.fillRect(panelX,panelY,34,17);
+  ctx.fillStyle='#a83c35';ctx.fillRect(panelX,panelY,34,4);
+  // Pictograma pequeño de bus.
+  ctx.fillStyle='#34443e';ctx.fillRect(panelX+3,panelY+7,8,5);
+  ctx.fillStyle='#e2ddca';ctx.fillRect(panelX+4,panelY+8,6,2);
+  ctx.fillStyle='#34443e';ctx.fillRect(panelX+4,panelY+12,2,2);ctx.fillRect(panelX+9,panelY+12,2,2);
+  // Texto de señalización, discreto y legible en la escala del escenario.
+  ctx.textAlign='left';ctx.fillStyle='#293630';ctx.font='bold 4px Arial,sans-serif';
+  ctx.fillText('PARADERO',panelX+13,panelY+9);
+  ctx.font='3.5px Arial,sans-serif';ctx.fillStyle='#586158';
+  ctx.fillText('AV. REPUBLICA',panelX+13,panelY+14);
+  if(highlighted){
+    ctx.strokeStyle='#c7a36b';ctx.lineWidth=1;
+    ctx.strokeRect(panelX-2,panelY-2,38,21);
   }
+  ctx.restore();
 }
 
 // ── PERSONAJE — personalizable (se guarda en localStorage) ──
