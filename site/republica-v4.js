@@ -73,7 +73,7 @@ const buildings = [
     colorBase: '#c8b888', colorOscuro: '#b0a070', colorMoldura: '#d8c898',
     ventanas: [[10, 18], [50, 18], [90, 18], [10, 54], [50, 54], [90, 54], [10, 90], [50, 90], [90, 90]],
     anchoV: 28, altoV: 22, entrada: { x: 50, w: 30, h: 26 }, colV: '#1a2a40', cornisa: true,
-    href: '/scenes/universidad/index.html?ui=2027',
+    href: '/scenes/universidad/index.html?ui=2027&nav=11',
   },
   {
     id: 'departamento', label: 'DEPTO.', href: '/scenes/departamento/index.html', entrada: {x:27,w:26,h:26}, type: 'moderna', x: 130, y: 0, w: 80, h: 130,
