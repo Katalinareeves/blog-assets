@@ -6,7 +6,50 @@
 <title>la ciudad</title>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Exo+2:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=39">
-<style>body.republica-viva{background:#202b30!important}#canvas-container{border:1px solid #817a68!important;box-shadow:0 18px 60px #0007!important}#gameCanvas{image-rendering:auto!important}#hud .hud-title{font-family:Georgia,serif!important;letter-spacing:.09em!important;color:#e7dfc8!important}#lugares button{background:#303d40!important;border-color:#776e5e!important;color:#e7dfc8!important}</style></head>
+<style>
+body.republica-viva{--rp-paper:#e7dfca;--rp-ink:#263432;--rp-gold:#b9a786;--rp-panel:#263330f5;--rp-line:#857b66;--rp-muted:#bdb9a8;background:#202b30!important}
+#canvas-container{border:1px solid #817a68!important;box-shadow:0 18px 60px #0007!important}
+#gameCanvas{image-rendering:auto!important}
+.republica-viva #hud,.republica-viva #lugares,.republica-viva .city-social-menu summary,.republica-viva .city-social-menu-panel,.republica-viva .city-wellbeing summary,.republica-viva .city-wellbeing-details{background:var(--rp-panel)!important;border:1px solid var(--rp-line)!important;color:var(--rp-paper)!important;border-radius:5px!important;box-shadow:0 5px 18px #101a1955!important;font-family:'Exo 2',system-ui,sans-serif!important}
+#hud .hud-title{font:600 15px Georgia,serif!important;letter-spacing:.05em!important;color:var(--rp-paper)!important}
+#hud .hud-ver{font:9px 'Exo 2',sans-serif!important;color:var(--rp-muted)!important}
+#hud .hud-seeds{font:600 12px 'Exo 2',sans-serif!important;color:var(--rp-paper)!important;background:#1d2927!important;border:1px solid #6d7565!important;border-radius:3px!important}
+#hud .night-toggle{background:#34433d!important;border:1px solid #827861!important;color:var(--rp-paper)!important;font:17px system-ui!important}
+#hud .night-toggle:hover,#hud .night-toggle.active{background:#655c47!important}
+.republica-viva #lugares{gap:4px!important;padding:6px!important}
+.republica-viva #lugares button{background:transparent!important;border:1px solid transparent!important;color:var(--rp-paper)!important;font:600 12px 'Exo 2',sans-serif!important;padding:8px 12px!important;border-radius:3px!important;text-transform:none!important}
+.republica-viva #lugares button:hover{background:#4b594a!important;border-color:#a7997c!important}
+.republica-viva .city-social-menu .menu-chevron,.republica-viva .city-menu-heading,.republica-viva .city-wellbeing-details small,.republica-viva .city-wellbeing-details a{color:var(--rp-muted)!important}
+.republica-viva .city-menu-heading{font:600 10px 'Exo 2',sans-serif!important;letter-spacing:.1em}
+.republica-viva .city-social-menu-panel a{color:var(--rp-paper)!important}
+.republica-viva .city-social-menu-panel a:hover,.republica-viva .city-social-menu summary:hover,.republica-viva .city-wellbeing summary:hover{background:#4b594a!important}
+#ciudad-online-panel{display:none!important}
+#prompt-box{bottom:82px!important;background:var(--rp-panel)!important;color:var(--rp-paper)!important;border:1px solid var(--rp-gold)!important;border-radius:4px!important;font:600 13px 'Exo 2',sans-serif!important;letter-spacing:0!important;padding:9px 14px!important;box-shadow:0 4px 12px #0005}
+#prompt-box .key{background:var(--rp-paper)!important;color:var(--rp-ink)!important;border-radius:2px;padding:3px 7px!important}
+#dialog-box{position:absolute!important;left:50%!important;right:auto!important;bottom:85px!important;transform:translateX(-50%);width:min(440px,calc(100% - 28px));box-sizing:border-box;background:#263330f7!important;border:1px solid #a4977a!important;border-top:3px solid #c5b28b!important;border-radius:5px!important;padding:20px 24px!important;box-shadow:0 12px 35px #10181588!important;z-index:35!important;font-family:'Exo 2',sans-serif!important}
+#dialog-box::before{content:'LA CIUDAD / REPÚBLICA';display:block;font:600 10px 'Exo 2',sans-serif;letter-spacing:.14em;color:#b9ad91;margin-bottom:7px}
+#dialog-title{font:500 26px Georgia,serif!important;text-transform:none!important;color:var(--rp-paper)!important;letter-spacing:0!important;margin-bottom:7px!important}
+#dialog-text{font:14px/1.55 'Exo 2',sans-serif!important;color:#d1cbb8!important;margin-bottom:17px!important}
+#dialog-options{flex-direction:row!important;gap:8px!important;flex-wrap:wrap}
+#dialog-options button{flex:1;min-width:100px;text-align:center!important;font:600 13px 'Exo 2',sans-serif!important;border:1px solid #8b846f!important;border-radius:3px!important;background:#35443d!important;color:var(--rp-paper)!important;padding:10px 13px!important}
+#dialog-options button:first-child{background:#d1be97!important;color:#29332d!important;border-color:#d1be97!important}
+#dialog-options button:hover{background:#59664f!important;color:#fff!important}
+#dialog-options button:first-child:hover{background:#e8d7b5!important;color:#263432!important}
+#char-overlay{background:#17221de0!important}
+.char-box{background:#293730!important;border:1px solid #9b8c72!important;border-radius:6px!important;color:var(--rp-paper)!important}
+.char-title{font:500 26px Georgia,serif!important;color:var(--rp-paper)!important;letter-spacing:0!important}
+.char-sub{font:600 11px 'Exo 2',sans-serif!important;letter-spacing:.08em;color:#c0b59d!important;text-transform:uppercase}
+.char-preset,.char-previews canvas,.char-box input[type=text],.char-box select,.char-grid input[type=color]{background:#202d28!important;border:1px solid #6c7766!important;border-radius:3px!important;color:var(--rp-paper)!important}
+.char-preset:hover{background:#465447!important;border-color:#b9a786!important}
+.char-grid label{color:var(--rp-paper)!important}
+.char-btn{font:600 13px 'Exo 2',sans-serif!important;background:#d1be97!important;color:#263432!important;border:1px solid #b9a786!important;border-radius:3px!important}
+.char-btn.ghost{background:transparent!important;color:var(--rp-paper)!important}
+#travel-screen{background:#202d28!important}
+.travel-text{font:500 26px Georgia,serif!important;color:var(--rp-paper)!important;text-shadow:none!important}
+.travel-sub{font:13px 'Exo 2',sans-serif!important;color:var(--rp-muted)!important}
+#dialog-options button:focus-visible,#lugares button:focus-visible,#hud button:focus-visible,.char-box button:focus-visible{outline:2px solid #e6d5a7!important;outline-offset:2px}
+@media(max-width:650px){#dialog-box{bottom:126px!important;padding:15px 18px!important}#prompt-box{bottom:126px!important}.republica-viva #lugares button{font-size:11px!important;padding:6px 8px!important}.republica-viva #lugares{max-width:calc(100vw - 16px)!important}#dialog-title{font-size:22px!important}}
+</style></head>
 <body class="republica-viva">
 
 <div id="hud">
@@ -51,7 +94,7 @@
 <div id="canvas-container">
   <canvas id="gameCanvas" width="960" height="480"></canvas>
 
-  <div id="prompt-box" class="hidden">presiona <span class="key">E</span></div>
+  <div id="prompt-box" class="hidden"><span class="key">E</span> Interactuar</div>
 
   <div id="dialog-box" class="hidden">
     <div id="dialog-title"></div>
@@ -67,16 +110,16 @@
 
   <div id="char-overlay" class="hidden">
     <div class="char-box">
-      <div id="char-title" class="char-title">elige tu personaje</div>
+      <div id="char-title" class="char-title">Personalizar personaje</div>
       <div class="char-cols">
         <div class="char-left">
-          <div class="char-sub">personajes</div>
+          <div class="char-sub">Personajes</div>
           <div id="char-presets" class="char-presets"></div>
-          <div class="char-sub">tu nombre</div>
+          <div class="char-sub">Nombre</div>
           <input id="char-name" type="text" maxlength="20" placeholder="opcional">
         </div>
         <div class="char-right">
-          <div class="char-sub">personalizar</div>
+          <div class="char-sub">Apariencia</div>
           <div class="char-previews">
             <canvas id="char-prev-down"  width="48" height="72"></canvas>
             <canvas id="char-prev-left"  width="48" height="72"></canvas>
@@ -100,8 +143,8 @@
         </div>
       </div>
       <div class="char-actions">
-        <button id="char-cancel" type="button" class="char-btn ghost">cancelar</button>
-        <button id="char-save" type="button" class="char-btn">listo</button>
+        <button id="char-cancel" type="button" class="char-btn ghost">Cancelar</button>
+        <button id="char-save" type="button" class="char-btn">Guardar</button>
       </div>
     </div>
   </div>
@@ -111,6 +154,6 @@
 
 <nav id="lugares" aria-label="lugares"></nav>
 
-<script src="republica-v4.js?v=4"></script><script src="scenes/wellbeing.js?v=2"></script><script src="city-needs.js?v=1"></script>
+<script src="republica-v4.js?v=5"></script><script src="scenes/wellbeing.js?v=2"></script><script src="city-needs.js?v=1"></script>
 </body>
 </html>
