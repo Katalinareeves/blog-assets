@@ -618,45 +618,47 @@ function drawRepublicaDetails(t){
  ctx.fillStyle='#d9b0cf';ctx.fillRect(x+2,y+1,1,1);ctx.fillRect(x+7,y+1,1,1);
  ctx.restore();
 }
-function drawAuto2(x, y, color, espejo) {
-  const aw = 42, ah = 20;
-  ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.fillRect(x + 3, y + ah, aw, 5);
-  ctx.fillStyle = color; ctx.fillRect(x, y, aw, ah);
-  ctx.fillStyle = 'rgba(255,255,255,0.05)'; ctx.fillRect(x + 6, y + 3, aw - 12, ah - 6);
-  ctx.fillStyle = '#101828'; ctx.fillRect(x + 5, y + 3, 12, ah - 6); ctx.fillRect(x + aw - 17, y + 3, 12, ah - 6);
-  ctx.fillStyle = 'rgba(80,120,180,0.12)'; ctx.fillRect(x + 5, y + 3, 6, ah - 6); ctx.fillRect(x + aw - 17, y + 3, 6, ah - 6);
-  ctx.fillStyle = '#0a0a0a';
-  ctx.fillRect(x - 2, y + 2, 5, 7); ctx.fillRect(x - 2, y + 11, 5, 7);
-  ctx.fillRect(x + aw - 3, y + 2, 5, 7); ctx.fillRect(x + aw - 3, y + 11, 5, 7);
-  ctx.fillStyle = '#282828';
-  ctx.fillRect(x - 1, y + 3, 3, 5); ctx.fillRect(x - 1, y + 12, 3, 5);
-  ctx.fillRect(x + aw - 2, y + 3, 3, 5); ctx.fillRect(x + aw - 2, y + 12, 3, 5);
-  if (!espejo) {
-    ctx.fillStyle = '#e0d060'; ctx.fillRect(x + aw - 3, y + 2, 3, 4); ctx.fillRect(x + aw - 3, y + 14, 3, 4);
-    ctx.fillStyle = '#c03020'; ctx.fillRect(x, y + 2, 3, 4); ctx.fillRect(x, y + 14, 3, 4);
-  } else {
-    ctx.fillStyle = '#c03020'; ctx.fillRect(x + aw - 3, y + 2, 3, 4); ctx.fillRect(x + aw - 3, y + 14, 3, 4);
-    ctx.fillStyle = '#e0d060'; ctx.fillRect(x, y + 2, 3, 4); ctx.fillRect(x, y + 14, 3, 4);
-  }
-  ctx.strokeStyle = 'rgba(0,0,0,0.35)'; ctx.lineWidth = 0.5; ctx.strokeRect(x, y, aw, ah);
+function drawAuto2(x,y,color,espejo){
+ const w=44,h=21,body=color;
+ const round=(xx,yy,ww,hh,r,fill)=>{ctx.fillStyle=fill;ctx.beginPath();ctx.roundRect(xx,yy,ww,hh,r);ctx.fill();};
+ const oval=(xx,yy,rx,ry,fill)=>{ctx.fillStyle=fill;ctx.beginPath();ctx.ellipse(xx,yy,rx,ry,0,0,Math.PI*2);ctx.fill();};
+ ctx.save();
+ ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(x+w/2,y+h+3,w*.48,3,0,0,Math.PI*2);ctx.fill();
+ // Wheels peek out from the compact body.
+ for(const wy of [y+4,y+15]){round(x+1,wy,5,4,1.5,'#17191b');round(x+w-6,wy,5,4,1.5,'#17191b');}
+ round(x+2,y+1,w-4,h-2,5,body);
+ round(x+7,y+2,w-14,h-4,4,shade(body,1.16));
+ // Passenger cabin and front/rear glass.
+ round(x+11,y+3,w-22,h-6,3,'#263944');
+ round(x+13,y+4,7,h-8,1,'#607a80');
+ round(x+w-20,y+4,7,h-8,1,'#607a80');
+ ctx.strokeStyle='rgba(226,224,205,.5)';ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(x+w/2,y+4);ctx.lineTo(x+w/2,y+h-4);ctx.stroke();
+ ctx.strokeStyle='rgba(255,255,255,.27)';ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(x+7,y+3);ctx.quadraticCurveTo(x+22,y+1,x+w-7,y+3);ctx.stroke();
+ // Mirrors, bumpers and correctly oriented lights.
+ round(x+5,y-1,4,3,1,'#a8aaa0');round(x+w-9,y-1,4,3,1,'#a8aaa0');
+ round(x+3,y+h-2,w-6,2,1,'#30383a');
+ const front=espejo?x+1:x+w-3,rear=espejo?x+w-3:x+1;
+ round(front,y+3,3,4,1,'#d8c58a');round(front,y+14,3,4,1,'#d8c58a');
+ round(rear,y+3,3,4,1,'#a94f48');round(rear,y+14,3,4,1,'#a94f48');
+ ctx.restore();
 }
-
-function drawMicro(x, y) {
-  const bw = 70, bh = 28;
-  ctx.fillStyle = '#1a0808'; ctx.fillRect(x, y, bw, bh);
-  ctx.fillStyle = '#8a2010'; ctx.fillRect(x + 2, y + 2, bw - 4, bh - 4);
-  ctx.fillStyle = '#c0c0c0'; ctx.fillRect(x + 2, y + 10, bw - 4, 6);
-  ctx.fillStyle = '#101828';
-  for (let i = 0; i < 4; i++) {
-    ctx.fillRect(x + 6 + i * 15, y + 4, 12, 6);
-    ctx.fillStyle = 'rgba(80,120,180,0.1)'; ctx.fillRect(x + 6 + i * 15, y + 4, 6, 6);
-    ctx.fillStyle = '#101828';
-  }
-  ctx.fillStyle = '#601008'; ctx.fillRect(x + bw - 5, y, 5, bh);
-  ctx.fillStyle = '#e0e060'; ctx.fillRect(x + bw - 4, y + 4, 3, 6); ctx.fillRect(x + bw - 4, y + 18, 3, 6);
-  ctx.strokeStyle = 'rgba(0,0,0,0.4)'; ctx.lineWidth = 0.5; ctx.strokeRect(x, y, bw, bh);
+function drawMicro(x,y){
+ const w=68,h=27,round=(xx,yy,ww,hh,r,col)=>{ctx.fillStyle=col;ctx.beginPath();ctx.roundRect(xx,yy,ww,hh,r);ctx.fill();};
+ ctx.save();
+ ctx.fillStyle='rgba(0,0,0,.32)';ctx.beginPath();ctx.ellipse(x+w/2,y+h+3,w*.49,3,0,0,Math.PI*2);ctx.fill();
+ for(const wy of [y+4,y+19]){round(x+2,wy,5,5,1,'#17191b');round(x+w-7,wy,5,5,1,'#17191b');}
+ round(x,y+1,w,h-2,5,'#29252a');round(x+2,y+2,w-4,h-4,4,'#6f352d');
+ // Continuous window band, with individual panes and warm interior hints.
+ round(x+5,y+4,w-10,8,2,'#202f39');
+ for(let i=0;i<4;i++){const wx=x+7+i*14;round(wx,y+5,11,6,1,i===1?'#71838a':'#536b73');ctx.strokeStyle='rgba(224,221,202,.28)';ctx.lineWidth=.5;ctx.beginPath();ctx.moveTo(wx+2,y+5);ctx.lineTo(wx+2,y+10);ctx.stroke();}
+ round(x+5,y+14,w-10,8,2,'#b7a48a');
+ ctx.fillStyle='#3a2926';ctx.fillRect(x+5,y+13,w-10,2);
+ round(x+3,y+10,3,5,1,'#d7c59b');round(x+w-6,y+10,3,5,1,'#d7c59b');
+ round(x+2,y+2,3,4,1,'#c56d4d');round(x+w-5,y+2,3,4,1,'#d8bf78');
+ round(x+2,y+h-6,3,4,1,'#b64b43');round(x+w-5,y+h-6,3,4,1,'#b64b43');
+ ctx.strokeStyle='rgba(20,18,18,.65)';ctx.lineWidth=.8;ctx.beginPath();ctx.roundRect(x,y+1,w,h-2,5);ctx.stroke();
+ ctx.restore();
 }
-
 function drawParadaMicro(b, highlighted) {
   ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.fillRect(b.x + 2, b.y + 26, 16, 3);
   ctx.fillStyle = '#0d1420'; ctx.fillRect(b.x + 8, b.y, 3, 26);
