@@ -706,74 +706,45 @@ function shade(hex, f) {
 }
 
 // c = contexto donde dibujar (el del juego o el de la vista previa)
-function drawCharacter(c, p, cfg) {
-  const { x, y, w, h, dir, step } = p;
-  const cx = x + w / 2;
-  const legOff = step === 1 ? 2 : 0;
-  const hairMid = cfg.hair, hairDark = shade(cfg.hair, 0.78), hairShine = shade(cfg.hair, 1.25);
-
-  c.fillStyle = 'rgba(0,0,0,0.35)'; c.fillRect(cx - 9, y + h - 3, 18, 4);
-
-  c.fillStyle = cfg.bottom;
-  if (dir !== 'up') {
-    c.fillRect(x + 3, y + h - 9 + legOff, 5, 9); c.fillRect(x + w - 8, y + h - 9 - legOff, 5, 9);
-  } else {
-    c.fillRect(x + 3, y + h - 9, 5, 9); c.fillRect(x + w - 8, y + h - 9, 5, 9);
-  }
-  c.fillStyle = '#0a0a0a';
-  c.fillRect(x + 2, y + h - 2 + legOff, 7, 2); c.fillRect(x + w - 9, y + h - 2 - legOff, 7, 2);
-  c.fillStyle = cfg.accent;
-  c.fillRect(x + 3, y + h - 1 + legOff, 5, 1); c.fillRect(x + w - 8, y + h - 1 - legOff, 5, 1);
-
-  c.fillStyle = cfg.top; c.fillRect(x + 2, y + 9, w - 4, h - 18);
-  c.fillStyle = shade(cfg.top, 0.6); c.fillRect(cx - 1, y + 10, 2, h - 20);
-
-  if (dir !== 'up') { c.fillStyle = cfg.skin; c.fillRect(x + 3, y - 3, w - 6, 12); }
-
-  const largo = cfg.style === 'largo', cola = cfg.style === 'cola';
-  if (dir === 'down') {
-    c.fillStyle = hairDark;
-    c.fillRect(x + 2, y - 7, w - 4, 5);
-    const sideH = largo ? 16 : 7;
-    c.fillRect(x + 1, y - 4, 3, sideH);
-    c.fillRect(x + w - 4, y - 4, 3, sideH);
-    c.fillStyle = hairMid;
-    c.fillRect(x + 3, y - 3, 3, 3); c.fillRect(x + 7, y - 4, 3, 4); c.fillRect(x + 11, y - 3, 3, 3);
-    c.fillStyle = hairShine; c.fillRect(x + 4, y - 6, w - 8, 1);
-  } else if (dir === 'up') {
-    c.fillStyle = hairDark;
-    c.fillRect(x + 1, y - 7, w - 2, largo ? 15 : 11);
-    c.fillStyle = hairMid;
-    c.fillRect(x + 2, y - 6, w - 4, 4);
-    if (largo) { c.fillRect(x + 1, y + 6, 3, 8); c.fillRect(x + w - 4, y + 6, 3, 8); }
-    c.fillStyle = hairShine;
-    c.fillRect(x + 3, y - 6, 2, largo ? 10 : 6); c.fillRect(x + w - 5, y - 6, 2, largo ? 10 : 6);
-    if (cola) { c.fillStyle = hairDark; c.fillRect(cx - 2, y + 4, 4, 10); c.fillStyle = cfg.accent; c.fillRect(cx - 2, y + 4, 4, 2); }
-  } else if (dir === 'right') {
-    c.fillStyle = hairDark;
-    c.fillRect(x + 1, y - 7, w - 3, 6);
-    c.fillRect(x + 1, y - 4, 4, largo ? 17 : 9);
-    if (cola) { c.fillRect(x - 3, y - 2, 4, 10); c.fillStyle = cfg.accent; c.fillRect(x - 3, y - 2, 4, 2); }
-    c.fillStyle = hairMid; c.fillRect(x + w - 6, y - 5, 4, 4);
-    c.fillStyle = hairShine; c.fillRect(x + 2, y - 6, w - 6, 1);
-  } else if (dir === 'left') {
-    c.fillStyle = hairDark;
-    c.fillRect(x + 4, y - 7, w - 3, 6);
-    c.fillRect(x + w - 5, y - 4, 4, largo ? 17 : 9);
-    if (cola) { c.fillRect(x + w - 1, y - 2, 4, 10); c.fillStyle = cfg.accent; c.fillRect(x + w - 1, y - 2, 4, 2); }
-    c.fillStyle = hairMid; c.fillRect(x + 2, y - 5, 4, 4);
-    c.fillStyle = hairShine; c.fillRect(x + 4, y - 6, w - 6, 1);
-  }
-
-  c.fillStyle = '#1a1010';
-  if (dir === 'down') { c.fillRect(x + 5, y + 3, 2, 2); c.fillRect(x + w - 7, y + 3, 2, 2); }
-  else if (dir === 'right') { c.fillRect(x + w - 6, y + 3, 2, 2); }
-  else if (dir === 'left') { c.fillRect(x + 4, y + 3, 2, 2); }
-
-  if (dir !== 'down') {
-    c.fillStyle = cfg.bottom; c.fillRect(dir === 'up' ? x + 4 : x + 2, y + 10, 7, 9);
-    c.fillStyle = cfg.accent; c.fillRect(dir === 'up' ? x + 6 : x + 4, y + 12, 3, 2);
-  }
+function drawCharacter(c,p,cfg){
+ const {x,y,w,h,dir,step}=p, side=dir==='left'||dir==='right',back=dir==='up',flip=dir==='left'?-1:1;
+ const hair=cfg.hair,skin=cfg.skin,top=cfg.top,bottom=cfg.bottom,accent=cfg.accent;
+ const dark=shade(hair,.65),light=shade(hair,1.22),skinShadow=shade(skin,.79),clothShadow=shade(top,.72),pantsShadow=shade(bottom,.65),walk=step===1?1.6:0;
+ c.save();c.translate(Math.round(x+w/2),Math.round(y+h));c.scale(w/18,h/25);if(side)c.scale(flip,1);
+ const oval=(x,y,rx,ry,col)=>{c.fillStyle=col;c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);c.fill()};
+ const path=(pts,col)=>{c.fillStyle=col;c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fill()};
+ const line=(x,y,xx,yy,col,width=1)=>{c.strokeStyle=col;c.lineWidth=width;c.lineCap='round';c.beginPath();c.moveTo(x,y);c.lineTo(xx,yy);c.stroke()};
+ const r=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x,y,w,h)};
+ const long=cfg.style==='largo',pony=cfg.style==='cola';
+ oval(0,0,8.4,2.2,'rgba(18,20,23,.27)');
+ // Hair silhouette, behind shoulders.
+ if(long){oval(side?-3:0,-24,side?5:7.2,11,dark);path([[-6,-28],[-7,-15],[-4,-13],[4,-13],[7,-16],[5,-29]],hair)}
+ if(pony){oval(side?-7:4,-25,3,6,dark);oval(side?-7:4,-26,2.1,5,hair);r(side?-6:2,-30,3,1.5,accent)}
+ // Slim legs, separate shoes; walking shifts feet in opposite phases.
+ for(const k of [-1,1]){const lx=side?k*1.5:k*3,off=k*walk;path([[lx-2.2,-11],[lx+2.2,-11],[lx+1.8,-2+off],[lx-1.9,-2+off]],k<0?pantsShadow:bottom);oval(lx+(side?1.1:0),-1+off,side?3.2:2.7,1.65,'#29282b');line(lx-1.5,-.4+off,lx+1.7,-.4+off,shade(accent,.8),.65)}
+ // Arms, coat/shirt shape, subtle neckline and fabric folds.
+ const arm=(ax,dy)=>{line(ax,-19,ax+(.8*Math.sign(ax)),-12+dy,clothShadow,3.1);oval(ax+.8*Math.sign(ax),-11+dy,1.4,1.9,skinShadow)};
+ arm(side?-2.8:-6.2,walk);
+ path([[-4,-22],[3.5,-22],[side?4.5:6,-19],[4.6,-11],[-4.6,-11],[-6,-19]],clothShadow);
+ path([[-3.7,-21],[3.3,-21],[side?3.7:5,-18],[3.7,-11.8],[-3.8,-11.8],[-4.8,-18]],top);
+ if(!back){path([[-2,-22],[2,-22],[0,-18]],skinShadow);line(-2,-21,0,-18,shade(top,.6),.65);line(2,-21,0,-18,shade(top,.6),.65);}
+ line(-3.7,-12.5,3.7,-12.5,clothShadow,.8);
+ arm(side?1.5:6.2,-walk);
+ // Head with softly shaped cheeks and small ears.
+ oval(side?1:0,-29,6.1,7.1,skinShadow);
+ if(!back){oval(side?1.7:0,-29,5.5,6.4,skin);oval(side?-3.8:-5.5,-28,1.2,1.8,skinShadow);if(!side)oval(5.5,-28,1.2,1.8,skinShadow)}
+ // Hair cap and directional fringe.
+ if(back){oval(0,-30,6.8,7.5,dark);oval(-.7,-31,5.9,6.2,hair);line(-3,-34,-4,-28,light,.9);line(1,-35,2,-29,light,.7);if(pony){oval(0,-27,2.7,6.2,dark);r(-2,-31,4,1.5,accent)}}
+ else{path([[-6,-30],[-6,-34],[-3,-37],[2,-37],[6,-34],[6,-30],[3,-32],[1,-31],[-1,-33],[-4,-30]],dark);path([[-5.3,-33],[-2.6,-36],[2,-36],[5,-33],[3,-32],[.8,-34],[-1,-32],[-4,-31]],hair);line(-3.5,-34.7,.1,-35.6,light,.85);
+ if(long){path([[-6,-32],[-5,-24],[-5,-19],[-7,-20],[-7,-29]],hair);if(!side)path([[5,-32],[6,-28],[7,-20],[4.7,-19],[5,-25]],dark)}
+ if(side){oval(3.8,-29,.85,1.05,'#34272b');line(6,-27,6.7,-26.5,skinShadow,.7);line(4.5,-24.8,5.7,-25.1,shade(skin,.64),.65);}
+ else{oval(-2.5,-28.8,.88,1.05,'#34272b');oval(2.5,-28.8,.88,1.05,'#34272b');line(-1,-25,1,-25,shade(skin,.64),.65);oval(-3.5,-26.3,1.2,.5,shade(skin,.88));oval(3.5,-26.3,1.2,.5,shade(skin,.88))}
+ }
+ // Small bag and strap give the student silhouette a little personality.
+ if(back){path([[-3.6,-20],[3.5,-20],[4,-13],[-4,-13]],shade(accent,.56));r(-2.7,-19,5.4,5,accent);line(-2,-14.8,2,-14.8,shade(accent,.7),.7)}
+ else if(side){path([[-5,-20],[-1.5,-20],[-1.4,-13],[-5.6,-13]],shade(accent,.63));r(-4.7,-18.7,2.4,4.8,accent)}
+ else{line(-3.2,-20,3,-12,shade(accent,.63),1);r(2,-15,3,4,accent)}
+ c.restore();
 }
 function drawPlayer(p) {
   drawCharacter(ctx, p, character);
@@ -804,7 +775,7 @@ function previewInto(canvasEl, cfg, dir, scale) {
   const pc = canvasEl.getContext('2d');
   pc.setTransform(1, 0, 0, 1, 0, 0);
   pc.clearRect(0, 0, canvasEl.width, canvasEl.height);
-  pc.translate(Math.floor((canvasEl.width - 18 * sc) / 2), Math.floor(9 * sc));
+  pc.translate(Math.floor((canvasEl.width - 18 * sc) / 2), Math.floor(15 * sc));
   pc.scale(sc, sc);
   drawCharacter(pc, { x: 0, y: 0, w: 18, h: 25, dir: dir || 'down', step: 0 }, cfg);
 }
