@@ -149,7 +149,8 @@ function tryInteract() {
     ]);
   } else {
     const b = nearTarget.ref;
-    showDialog(b.label, `Entrar a ${b.label.toLowerCase()}?`, [
+    const name=({universidad:'Universidad',departamento:'Mi Departamento',biblioteca:'Biblioteca',banco:'Banco',taller:'Taller',pphy:'PPHY',cafe:'Café República'})[b.id]||b.label;
+    showDialog(name, '¿Quieres entrar a este edificio?', [
       { label: 'Entrar', action: () => goTo(b.href) },
       { label: 'Ahora no', action: () => {} },
     ]);
@@ -903,7 +904,7 @@ function initLugares() {
   [...buildings.filter(b=>b.href&&b.label),cafeBuilding].filter(Boolean).forEach(b => {
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.textContent = b.label;
+    btn.textContent = ({universidad:'Universidad',departamento:'Departamento',biblioteca:'Biblioteca',banco:'Banco',taller:'Taller',pphy:'PPHY',cafe:'Café'})[b.id]||b.label;
     btn.title = 'ir a ' + b.label.toLowerCase();
     btn.addEventListener('click', () => {
       if (state.isPaused || state.transitioning || charUI.open) return;
