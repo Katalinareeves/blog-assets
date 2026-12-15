@@ -620,8 +620,8 @@ function drawRepublicaDetails(t){
 }
 function drawAuto2(x,y,color,reverse=false){
  // Auto compacto de ciudad: perfil lateral, proporcionado y sin carrocería alargada.
- const w=36,rect=(xx,yy,ww,hh,col)=>{ctx.fillStyle=col;ctx.fillRect(xx,yy,ww,hh);};
- ctx.save();ctx.translate(x+(reverse?w:0),y);ctx.scale(reverse?-1:1,1);
+ const scale=1.2,w=36*scale,rect=(xx,yy,ww,hh,col)=>{ctx.fillStyle=col;ctx.fillRect(xx,yy,ww,hh);};
+ ctx.save();ctx.translate(x+(reverse?w:0),y);ctx.scale(reverse?-1:1,1);ctx.scale(scale,scale);
  // Neumáticos pequeños, claramente bajo los pasos de rueda.
  for(const wx of [9,27]){
   ctx.fillStyle='#202323';ctx.beginPath();ctx.arc(wx,14.5,3.1,0,Math.PI*2);ctx.fill();
