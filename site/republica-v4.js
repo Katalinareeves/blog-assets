@@ -619,44 +619,58 @@ function drawRepublicaDetails(t){
  ctx.restore();
 }
 function drawAuto2(x,y,color,espejo){
- const w=44,h=21,body=color;
- const round=(xx,yy,ww,hh,r,fill)=>{ctx.fillStyle=fill;ctx.beginPath();ctx.roundRect(xx,yy,ww,hh,r);ctx.fill();};
- const oval=(xx,yy,rx,ry,fill)=>{ctx.fillStyle=fill;ctx.beginPath();ctx.ellipse(xx,yy,rx,ry,0,0,Math.PI*2);ctx.fill();};
+ // Vehículo visto desde arriba: silueta compacta, ruedas apoyadas y detalles
+ // gráficos sencillos para respetar el acabado ilustrado del barrio.
+ const w=46,h=20,rect=(xx,yy,ww,hh,col)=>{ctx.fillStyle=col;ctx.fillRect(xx,yy,ww,hh);};
  ctx.save();
- ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(x+w/2,y+h+3,w*.48,3,0,0,Math.PI*2);ctx.fill();
- // Wheels peek out from the compact body.
- for(const wy of [y+4,y+15]){round(x+1,wy,5,4,1.5,'#17191b');round(x+w-6,wy,5,4,1.5,'#17191b');}
- round(x+2,y+1,w-4,h-2,5,body);
- round(x+7,y+2,w-14,h-4,4,shade(body,1.16));
- // Passenger cabin and front/rear glass.
- round(x+11,y+3,w-22,h-6,3,'#263944');
- round(x+13,y+4,7,h-8,1,'#607a80');
- round(x+w-20,y+4,7,h-8,1,'#607a80');
- ctx.strokeStyle='rgba(226,224,205,.5)';ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(x+w/2,y+4);ctx.lineTo(x+w/2,y+h-4);ctx.stroke();
- ctx.strokeStyle='rgba(255,255,255,.27)';ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(x+7,y+3);ctx.quadraticCurveTo(x+22,y+1,x+w-7,y+3);ctx.stroke();
- // Mirrors, bumpers and correctly oriented lights.
- round(x+5,y-1,4,3,1,'#a8aaa0');round(x+w-9,y-1,4,3,1,'#a8aaa0');
- round(x+3,y+h-2,w-6,2,1,'#30383a');
- const front=espejo?x+1:x+w-3,rear=espejo?x+w-3:x+1;
- round(front,y+3,3,4,1,'#d8c58a');round(front,y+14,3,4,1,'#d8c58a');
- round(rear,y+3,3,4,1,'#a94f48');round(rear,y+14,3,4,1,'#a94f48');
+ // Contacto con el pavimento: sin sombra elíptica separada ni brillos falsos.
+ rect(x+5,y+2,w-10,h-1,'rgba(15,18,19,.28)');
+ // Neumáticos laterales visibles, alineados con el sentido de circulación.
+ for(const wx of [x+10,x+32]){
+  rect(wx,y-1,6,4,'#25292a');rect(wx,y+h-3,6,4,'#25292a');
+  rect(wx+1,y,4,2,'#555b59');rect(wx+1,y+h-2,4,2,'#555b59');
+ }
+ // Carrocería y contorno, con geometría limpia de sprite 2D.
+ rect(x+4,y,w-8,h,'#292d2d');rect(x+5,y+1,w-10,h-2,color);
+ rect(x+7,y+2,w-14,h-4,shade(color,1.12));
+ // Capó, techo y lunetas; sin reflejos de plástico.
+ const front=espejo?x+34:x+6,rear=espejo?x+6:x+34;
+ rect(front,y+4,5,12,'#263a40');rect(front+1,y+5,3,10,'#536a6c');
+ rect(x+14,y+3,18,h-6,'#35464a');
+ rect(x+16,y+4,14,h-8,shade(color,.9));
+ rect(rear,y+4,5,12,'#293a40');rect(rear+1,y+5,3,10,'#465c61');
+ // Parachoques, espejos y luces pequeñas.
+ rect(x+3,y+5,2,10,'#4b4d49');rect(x+w-5,y+5,2,10,'#4b4d49');
+ const nose=espejo?x+3:x+w-5,tail=espejo?x+w-5:x+3;
+ rect(nose,y+4,2,3,'#d3c08d');rect(nose,y+13,2,3,'#d3c08d');
+ rect(tail,y+4,2,3,'#9e554b');rect(tail,y+13,2,3,'#9e554b');
  ctx.restore();
 }
 function drawMicro(x,y){
- const w=68,h=27,round=(xx,yy,ww,hh,r,col)=>{ctx.fillStyle=col;ctx.beginPath();ctx.roundRect(xx,yy,ww,hh,r);ctx.fill();};
+ // Micro urbana vista desde arriba, con ventanas laterales y ruedas en contacto.
+ const w=72,h=27,rect=(xx,yy,ww,hh,col)=>{ctx.fillStyle=col;ctx.fillRect(xx,yy,ww,hh);};
  ctx.save();
- ctx.fillStyle='rgba(0,0,0,.32)';ctx.beginPath();ctx.ellipse(x+w/2,y+h+3,w*.49,3,0,0,Math.PI*2);ctx.fill();
- for(const wy of [y+4,y+19]){round(x+2,wy,5,5,1,'#17191b');round(x+w-7,wy,5,5,1,'#17191b');}
- round(x,y+1,w,h-2,5,'#29252a');round(x+2,y+2,w-4,h-4,4,'#6f352d');
- // Continuous window band, with individual panes and warm interior hints.
- round(x+5,y+4,w-10,8,2,'#202f39');
- for(let i=0;i<4;i++){const wx=x+7+i*14;round(wx,y+5,11,6,1,i===1?'#71838a':'#536b73');ctx.strokeStyle='rgba(224,221,202,.28)';ctx.lineWidth=.5;ctx.beginPath();ctx.moveTo(wx+2,y+5);ctx.lineTo(wx+2,y+10);ctx.stroke();}
- round(x+5,y+14,w-10,8,2,'#b7a48a');
- ctx.fillStyle='#3a2926';ctx.fillRect(x+5,y+13,w-10,2);
- round(x+3,y+10,3,5,1,'#d7c59b');round(x+w-6,y+10,3,5,1,'#d7c59b');
- round(x+2,y+2,3,4,1,'#c56d4d');round(x+w-5,y+2,3,4,1,'#d8bf78');
- round(x+2,y+h-6,3,4,1,'#b64b43');round(x+w-5,y+h-6,3,4,1,'#b64b43');
- ctx.strokeStyle='rgba(20,18,18,.65)';ctx.lineWidth=.8;ctx.beginPath();ctx.roundRect(x,y+1,w,h-2,5);ctx.stroke();
+ rect(x+4,y+2,w-8,h,'rgba(15,18,19,.3)');
+ for(const wx of [x+11,x+28,x+47,x+62]){
+  rect(wx,y-1,5,4,'#25292a');rect(wx,y+h-3,5,4,'#25292a');
+  rect(wx+1,y,3,2,'#555b59');rect(wx+1,y+h-2,3,2,'#555b59');
+ }
+ // Carrocería roja opaca, de bordes definidos y sin efecto de juguete.
+ rect(x+3,y,w-6,h,'#282a29');rect(x+4,y+1,w-8,h-2,'#743e32');
+ rect(x+6,y+2,w-12,h-4,'#b18e68');
+ // Ventanas alineadas a ambos costados; la franja central es el techo.
+ for(let i=0;i<4;i++){
+  const wx=x+9+i*13;
+  rect(wx,y+2,10,5,'#34464b');rect(wx+1,y+3,8,3,i===1?'#647b7c':'#536b6d');
+  rect(wx,y+h-7,10,5,'#34464b');rect(wx+1,y+h-6,8,3,'#53686a');
+ }
+ rect(x+8,y+10,w-16,7,'#8f7256');
+ rect(x+11,y+11,w-22,5,'#a68a67');
+ // Cabina frontal a la derecha, con parabrisas y luces discretas.
+ rect(x+w-8,y+8,4,11,'#273b40');rect(x+w-7,y+9,2,9,'#63797a');
+ rect(x+w-3,y+5,2,4,'#d5c18b');rect(x+w-3,y+18,2,4,'#d5c18b');
+ rect(x+2,y+5,2,4,'#9d574b');rect(x+2,y+18,2,4,'#9d574b');
+ rect(x+4,y+1,w-8,1,'#d1b18a');
  ctx.restore();
 }
 function drawParadaMicro(b, highlighted) {
