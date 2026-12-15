@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Universidad · La Ciudad · Malla</title>
+  <title>Universidad · La Ciudad</title>
   <link rel="stylesheet" href="../../ui.css">
   <link rel="stylesheet" href="style.css?v=16">
 <link rel="stylesheet" href="malla-pro.css?v=16">
@@ -16,7 +16,17 @@
   .cafe-study-actions button{border:1px solid #aa87ac;background:#493a52;color:#f5e5ed;border-radius:7px;padding:9px 12px;cursor:pointer}
   .cafe-study-actions a{font-size:11px;color:#be8aaa}.cafe-study>small{flex-basis:100%;font-size:11px;opacity:.75}
   </style>
-</head>
+<style>
+.plan-head{display:flex;justify-content:space-between;gap:16px;align-items:end;flex-wrap:wrap;margin:16px 0 24px}.plan-head h2{font:500 clamp(28px,4vw,46px) Georgia,serif;margin:8px 0}.plan-head p,.plan-note{opacity:.75;font:13px/1.6 system-ui}.plan-action,.plan-select{font:inherit;color:inherit;background:transparent;border:1px solid var(--uni-accent,#b78cff);border-radius:7px;padding:8px}.plan-action{cursor:pointer}.plan-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:22px}.plan-stat,.plan-column{border:1px solid #9995;border-radius:12px;padding:16px;background:#8881}.plan-stat strong{display:block;font:28px Georgia,serif;margin:5px 0}.plan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:12px}.plan-column h3{font:22px Georgia,serif;margin:6px 0 16px}.plan-course{border-top:1px solid #9994;padding:12px 0;display:grid;gap:7px;font:14px system-ui}.plan-course small{font-size:11px;line-height:1.4;opacity:.8}.plan-course .plan-select{width:100%;font-size:12px}.plan-select option{color:#222;background:#eee}.plan-warn{color:#d58c55}.plan-ok{color:#79aa91}.plan-kicker{letter-spacing:.14em;font:11px system-ui;color:var(--uni-accent,#b78cff)}
+</style><style>
+#scene-container .hero{padding:clamp(24px,5vw,64px);margin:0 0 18px;border:1px solid var(--border);border-radius:18px;background:radial-gradient(ellipse at 90% 0%,#9c7bb72e,transparent 65%),var(--surface);position:relative;overflow:hidden}
+#scene-container .hero h1{font:500 clamp(38px,6vw,75px)/1.05 Georgia,serif;letter-spacing:-.045em;margin:14px 0;max-width:780px}#scene-container .hero p{max-width:590px;line-height:1.6}
+.uni-home-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px}.uni-home-card{border:1px solid var(--border);border-radius:14px;background:var(--surface);padding:clamp(16px,3vw,25px);min-width:0}.uni-home-card h2{font:500 27px Georgia,serif;margin:12px 0}.uni-home-card p{font:13px/1.6 system-ui;color:var(--muted)}.uni-home-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}.uni-home-stats strong{display:block;font:500 clamp(23px,4vw,39px) Georgia,serif}.uni-home-stats small{font-size:11px;color:var(--muted)}.uni-home-track{height:7px;border-radius:8px;background:var(--border);overflow:hidden;margin:15px 0}.uni-home-track div{height:100%;background:var(--uni-accent,var(--accent));transition:width .2s}.uni-home-link{border:1px solid var(--border);color:var(--text);background:var(--surface-2);padding:10px 14px;border-radius:8px;cursor:pointer;font:600 13px system-ui}.uni-home-link:hover{border-color:var(--uni-accent,var(--accent))}.uni-home-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px;margin:15px 0}.uni-home-links button{text-align:left;min-height:74px}.uni-home-links small{display:block;font-weight:400;color:var(--muted);margin-top:5px}.uni-home-list{list-style:none;padding:0;margin:12px 0}.uni-home-list li{padding:10px 0;border-bottom:1px solid var(--border);font-size:13px;line-height:1.4}.uni-home-kicker{font:600 10px system-ui;letter-spacing:.12em;color:var(--accent)}.uni-home-wide{grid-column:1/-1}.uni-home-tools{margin:18px 0}.uni-home-tools>summary{cursor:pointer;padding:12px 0;font-size:13px;color:var(--muted)}.tab-nav{overflow-x:auto;flex-wrap:nowrap}.tab-nav .tab-btn{flex-shrink:0}
+@media(max-width:700px){.uni-home-grid{grid-template-columns:1fr}.uni-home-wide{grid-column:auto}.uni-home-stats{gap:5px}}
+</style><style>
+#scene-container .hero{padding:25px 30px;background:linear-gradient(115deg,#242238,#39304a 75%,#51405c);color:#f4edf8;border-radius:4px;border:1px solid #71617b;margin-bottom:12px;display:grid;grid-template-columns:1fr 170px;align-items:center;gap:20px}
+#scene-container .hero h1{font:500 clamp(32px,4vw,50px)/1.1 Georgia,serif;margin:8px 0;letter-spacing:-.025em;color:#f4edf8}#scene-container .hero p{margin:0;color:#d4c9df;font:13px/1.6 system-ui}#scene-container .hero .eyebrow{color:#c6b3dc}.uni-seal{width:148px;height:148px;justify-self:end;opacity:.82}.uni-home-card{border-radius:5px;padding:20px;border-top:3px solid var(--uni-accent,var(--accent));box-shadow:0 3px 12px #0000000b}.uni-home-card h2{font:500 25px Georgia,serif;margin:8px 0 14px}.uni-home-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px}.uni-home-stats{margin:10px 0;gap:0}.uni-home-stats>div{border-right:1px solid var(--border);padding:4px 10px}.uni-home-stats>div:first-child{padding-left:0}.uni-home-stats>div:last-child{border:0}.uni-home-stats strong{font-size:32px}.uni-home-list li{display:flex;justify-content:space-between;gap:12px;padding:9px 0}.uni-home-list li:after{content:'Previsto';font-size:10px;color:var(--muted);white-space:nowrap}.uni-home-links{grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:8px}.uni-home-links button{border-radius:4px;min-height:63px}.uni-home-links button:before{content:'↗';float:right;color:var(--accent)}.uni-home-kicker{font-size:10px}.uni-sem-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin:10px 0 12px}.uni-sem-cell{padding:10px;background:var(--surface-2);border:1px solid var(--border);border-radius:4px}.uni-sem-cell strong{font:500 23px Georgia,serif;display:block;margin:5px 0}.uni-sem-cell small{font-size:11px;color:var(--muted)}.uni-sem-cell .uni-home-track{margin:8px 0 0;height:4px}.uni-quick-links{display:flex;gap:12px;flex-wrap:wrap;font:12px system-ui;margin-top:12px}.uni-quick-links a{color:var(--accent)}.uni-home-tools{margin:8px 0}.uni-home-tools>summary{padding:7px 0}.tab-nav{border-bottom:1px solid var(--border);margin-bottom:18px}.tab-nav .tab-btn{border-radius:4px}.plan-column,.plan-stat{border-radius:5px}.uni-preview-notice{font:11px system-ui;color:var(--muted);margin:8px 0 12px}.uni-preview-notice a{color:var(--accent)}@media(max-width:700px){#scene-container .hero{grid-template-columns:1fr;padding:20px}.uni-seal{display:none}.uni-home-grid{grid-template-columns:1fr}}
+</style></head>
 
 <body class="ui">
 
@@ -37,14 +47,14 @@
 </section>
 <div id="scene-container">
 
-  <section class="hero">
-    <span class="eyebrow" id="uni-eyebrow">TU ESPACIO ACADÉMICO / LA CIUDAD</span>
-    <h1>Tu camino, <em>tu universo.</em></h1>
-    <p>Planifica tu formación en física: malla curricular, bibliografía, evaluaciones y progreso académico, todo en un espacio.</p>
+  <section class="hero"><div>
+    <span class="eyebrow" id="uni-eyebrow">LA CIUDAD / REPÚBLICA</span>
+    <h1>Universidad</h1>
+    <p>Portal académico · Licenciatura en Física</p></div><svg class="uni-seal" viewBox="0 0 160 160" aria-hidden="true" fill="none" stroke="#d8c5ec"><circle cx="80" cy="80" r="71" stroke-width=".7"/><circle cx="80" cy="80" r="63" stroke-width=".6" stroke-dasharray="2 4"/><g transform="translate(80 80)"><ellipse rx="47" ry="16" transform="rotate(30)"/><ellipse rx="47" ry="16" transform="rotate(90)"/><ellipse rx="47" ry="16" transform="rotate(150)"/><circle r="5" fill="#d8c5ec"/></g><text x="80" y="31" text-anchor="middle" fill="#d8c5ec" stroke="none" font-size="8" letter-spacing="2">PHYSICA</text><text x="80" y="135" text-anchor="middle" fill="#d8c5ec" stroke="none" font-size="8" letter-spacing="2">REPÚBLICA</text></svg>
   </section>
 
-  <section class="cafe-study" aria-label="Rincón de estudio y concentración">
-   <div class="cafe-study-content"><span class="cafe-study-kicker">✧ DESCANSOS Y CONCENTRACIÓN</span><strong>Un bloque de estudio tranquilo.</strong>
+  <details class="uni-home-tools"><summary>Mi perfil, respaldos y rincón de concentración</summary><section class="cafe-study" aria-label="Rincón de estudio y concentración">
+   <div class="cafe-study-content"><span class="cafe-study-kicker">✧ DESCANSOS Y CONCENTRACIÓN</span><strong>Sesión de concentración</strong>
     <p id="cafe-study-buff">Si vienes del Café República con concentración activa, completar el bloque recupera más ánimo.</p>
    </div>
    <div class="cafe-study-actions"><span id="cafe-study-time" aria-live="off">10:00</span><button type="button" id="cafe-study-start">Empezar 10 min ↗</button><button type="button" id="cafe-study-stop" hidden>Terminar</button><a href="../cafe/index.html">☕ Ir al Café</a></div>
@@ -58,22 +68,22 @@
     </div>
     <div class="uni-v2-stats" id="uni-progress-stats" aria-live="polite"></div>
   </section>
-  <nav class="tab-nav">
+  </details><nav class="tab-nav"><button class="tab-btn active" data-tab="inicio"><span class="n">✦</span>inicio</button><button class="tab-btn" data-tab="planificador"><span class="n">00</span>planificador</button>
     <button class="tab-btn" data-tab="accesos"><span class="n">01</span>accesos</button>
-    <button class="tab-btn active" data-tab="malla"><span class="n">02</span>malla</button>
+    <button class="tab-btn" data-tab="malla"><span class="n">02</span>malla</button>
     <button class="tab-btn" data-tab="calificaciones"><span class="n">03</span>calificaciones</button>
     <button class="tab-btn" data-tab="agenda"><span class="n">04</span>agenda</button>
     <button class="tab-btn" data-tab="calendario"><span class="n">05</span>calendario</button>
     <button class="tab-btn" data-tab="estudio"><span class="n">06</span>estudio</button>
   </nav>
 
-<section class="panel hidden" id="panel-accesos">
+<section class="panel" id="panel-inicio" aria-label="Portada académica"><div class="uni-home-grid"><article class="uni-home-card"><span class="uni-home-kicker">01 / TU FORMACIÓN</span><h2>Progreso curricular</h2><div class="uni-home-stats"><div><strong id="home-done">—</strong><small>Aprobados</small></div><div><strong id="home-pending">—</strong><small>Pendientes</small></div><div><strong id="home-percent">—</strong><small>Avance</small></div></div><div class="uni-home-track"><div id="home-progress" style="width:0"></div></div><p>Estado real de la malla del perfil activo.</p><button class="uni-home-link" type="button" data-home-tab="malla">Explorar malla ↗</button></article><article class="uni-home-card"><span class="uni-home-kicker">02 / HORIZONTE</span><h2>Próximo semestre</h2><ul class="uni-home-list" id="home-next"></ul><p id="home-next-note"></p><button class="uni-home-link" type="button" data-home-tab="planificador">Editar planificación ↗</button></article><article class="uni-home-card uni-home-wide"><span class="uni-home-kicker">03 / PLAN DE ESTUDIOS</span><h2>Avance por semestre curricular</h2><div id="home-semesters" class="uni-sem-grid"></div><div class="uni-quick-links"><a href="../biblioteca/index.html">Biblioteca ↗</a><a href="../pphy/index.html">PPHY ↗</a><a href="https://portal.unab.cl" target="_blank" rel="noopener noreferrer">Portal UNAB ↗</a></div></article><article class="uni-home-card uni-home-wide"><span class="uni-home-kicker">04 / SERVICIOS ACADÉMICOS</span><h2>Herramientas académicas</h2><div class="uni-home-links"><button class="uni-home-link" type="button" data-home-tab="calificaciones">Calificaciones<small>Evaluaciones y ponderaciones</small></button><button class="uni-home-link" type="button" data-home-tab="calendario">Calendario<small>Horario y próximas pruebas</small></button><button class="uni-home-link" type="button" data-home-tab="agenda">Agenda<small>Tareas y recordatorios</small></button><button class="uni-home-link" type="button" data-home-tab="estudio">Estudio<small>Sesiones de concentración</small></button><button class="uni-home-link" type="button" data-home-tab="accesos">Accesos<small>Servicios universitarios</small></button></div></article></div></section><section class="panel hidden" id="panel-planificador"><div class="plan-head"><div><span class="plan-kicker">UNIVERSIDAD / HORIZONTE ACADÉMICO</span><h2>Planificación de egreso</h2><p>Simula semestres futuros sin cambiar tu malla real ni tus notas.</p></div><button class="plan-action" id="plan-reset" type="button">Restaurar propuesta 2027</button></div><div class="plan-summary" id="plan-summary"></div><div class="plan-grid" id="plan-grid"></div><p class="plan-note" id="plan-status" role="status"></p><p class="plan-note">Los prerrequisitos provienen de tu malla configurada. La oferta real, los créditos y las fechas de tesis requieren confirmación con la universidad. Los ramos previstos se consideran aprobados solo para simular el semestre siguiente. El plan se guarda en este navegador, por perfil.</p></section><section class="panel hidden" id="panel-accesos">
 
     <div class="section-heading">
       <span class="heading-mark">◆</span>
       <div>
         <h2>accesos rápidos</h2>
-        <p>puertas hacia la universidad real</p>
+        <p>Servicios y plataformas universitarias</p>
       </div>
     </div>
 
@@ -85,12 +95,12 @@
   <!-- =====================================================
        MALLA · diseño editorial, lógica V9 intacta
        ===================================================== -->
-  <section class="panel" id="panel-malla">
+  <section class="panel hidden" id="panel-malla">
     <div class="mc-heading">
       <div>
         <span class="mc-eyebrow">LA CIUDAD / MI RECORRIDO ACADÉMICO</span>
         <h2>Malla curricular<span class="mc-heading-star"> ✳</span></h2>
-        <p>Ocho semestres para construir tu propia historia en física.</p>
+        <p>Plan de estudios y prerrequisitos.</p>
       </div>
       <div class="mc-heading-actions">
         <a href="../biblioteca/index.html">Biblioteca ↗</a>
@@ -206,7 +216,7 @@
     </div>
 
 
-    <div class="horario-toolbar"><div><strong>Tu horario, tus reglas.</strong><span>Se guarda en el perfil local activo y se incluye en su respaldo JSON.</span></div><button type="button" id="horario-edit-open">✦ Editar horario</button></div>
+    <div class="horario-toolbar"><div><strong>Horario semanal</strong><span>Se guarda en el perfil local activo y se incluye en su respaldo JSON.</span></div><button type="button" id="horario-edit-open">✦ Editar horario</button></div>
     <div id="calendar-horario" class="calendar-view">
 
       <div class="schedule-grid" id="schedule-grid"></div>
@@ -260,7 +270,7 @@
 
     <div class="timer-wrap">
 
-      <div class="focus-mission"><span>✧ MISIÓN DE ENFOQUE</span><h3>Un paso más hacia tu próxima recompensa.</h3><p>Elige una tarea concreta, cumple un bloque de concentración y recoge una semilla. No hay obligación de completar más.</p><label for="focus-intention">Mi objetivo de esta sesión</label><input type="text" id="focus-intention" maxlength="110" placeholder="Ej. resolver dos problemas de mecánica"></div>
+      <div class="focus-mission"><span>✧ MISIÓN DE ENFOQUE</span><h3>Sesión de estudio</h3><p>Elige una tarea concreta, cumple un bloque de concentración y recoge una semilla. No hay obligación de completar más.</p><label for="focus-intention">Mi objetivo de esta sesión</label><input type="text" id="focus-intention" maxlength="110" placeholder="Ej. resolver dos problemas de mecánica"></div>
       <div class="timer-mode" id="timer-mode">
         enfoque
       </div>
@@ -305,7 +315,7 @@
 <dialog id="uni-v2-dialog" class="uni-v2-dialog" aria-labelledby="uni-v2-dialog-title">
  <form method="dialog" id="uni-dialog-shell">
   <div class="uni-v2-dialog-top"><span class="uni-v2-kicker">UNIVERSIDAD / CONFIGURACIÓN</span><button value="cancel" class="uni-v2-close" type="button" id="uni-close" aria-label="Cerrar">✕</button></div>
-  <h2 id="uni-v2-dialog-title">Haz tuyo este espacio.</h2>
+  <h2 id="uni-v2-dialog-title">Configuración del perfil</h2>
   <p class="uni-v2-dialog-help">Puedes crear varios perfiles locales. Son espacios independientes <strong>en este navegador</strong>, no cuentas privadas.</p>
   <label>Perfil local<select id="uni-profile-select"></select></label>
   <div class="uni-v2-profile-actions"><button type="button" id="uni-new-profile">+ Nuevo perfil</button><button type="button" id="uni-remove-profile" class="uni-v2-quiet">Eliminar perfil</button></div>
@@ -322,8 +332,8 @@
 <script src="script.js"></script>
 <script src="personalizacion.js?v=16.1"></script>
 <script src="malla-pro.js?v=16"></script>
-<script src="horario-editor.js"></script>
-<dialog id="horario-dialog" class="horario-dialog"><div class="horario-dialog-head"><div><small>UNIVERSIDAD / MI SEMANA</small><h2>Diseña tu horario</h2></div><button type="button" id="horario-close" aria-label="Cerrar">✕</button></div><p>Agrega bloques por día, hora y ramo. Puedes editar o eliminar cada clase. Nada se sincroniza con otras cuentas todavía.</p><div class="horario-inputs"><label>Día<select id="horario-day"><option value="lunes">Lunes</option><option value="martes">Martes</option><option value="miércoles">Miércoles</option><option value="jueves">Jueves</option><option value="viernes">Viernes</option></select></label><label>Desde<input id="horario-start" type="time" value="08:30"></label><label>Hasta<input id="horario-end" type="time" value="10:10"></label><label>Ramo<select id="horario-course"></select></label><button type="button" id="horario-add">+ Agregar clase</button></div><p role="status" id="horario-msg"></p><div id="horario-items" class="horario-items"></div><div class="horario-dialog-actions"><button type="button" id="horario-reset">Restaurar horario inicial</button><button type="button" id="horario-save">Guardar horario</button></div></dialog>
+
+<dialog id="horario-dialog" class="horario-dialog"><div class="horario-dialog-head"><div><small>UNIVERSIDAD / MI SEMANA</small><h2>Diseña tu horario</h2></div><button type="button" id="horario-close" aria-label="Cerrar">✕</button></div><p>Agrega bloques por día, hora y ramo. Puedes editar o eliminar cada clase. Nada se sincroniza con otras cuentas todavía.</p><div class="horario-inputs"><label>Día<select id="horario-day"><option value="lunes">Lunes</option><option value="martes">Martes</option><option value="miércoles">Miércoles</option><option value="jueves">Jueves</option><option value="viernes">Viernes</option></select></label><label>Desde<input id="horario-start" type="time" value="08:30"></label><label>Hasta<input id="horario-end" type="time" value="10:10"></label><label>Ramo<select id="horario-course"></select></label><button type="button" id="horario-add">+ Agregar clase</button></div><p role="status" id="horario-msg"></p><div id="horario-items" class="horario-items"></div><div class="horario-dialog-actions"><button type="button" id="horario-reset">Restaurar horario inicial</button><button type="button" id="horario-save">Guardar horario</button></div></dialog><script src="horario-editor.js?v=2"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.94.1"></script><script src="../cloud-progress.js?v=11"></script><script>
 (function(){
  const status=document.getElementById('uni-cloud-status');
@@ -340,5 +350,43 @@
   try{const r=await window.CiudadCloud.download();status.textContent='Recuperados '+r.count+' registros';location.reload();}catch(e){status.textContent='No se pudo recuperar: '+e.message;}
  });
 })();
-</script><script src="../wellbeing.js?v=2"></script><script src="cafe-focus.js?v=1"></script></body>
+</script><script src="../wellbeing.js?v=2"></script><script src="cafe-focus.js?v=1"></script><script>
+(() => {
+ const periods=['2027-1','2027-2','2028-1','2028-2'];
+ const proposal={fisicamoderna:'2027-1',cuantica1:'2027-1',termo:'2027-1',electrodinamica2:'2027-1',desafios:'2027-1',cuantica2:'2027-2',mecanicaestadistica:'2027-2',labfisicamoderna:'2027-2',tesis1:'2027-2',electivo1:'2027-2',metodos3:'2028-1',electivo2:'2028-1',integrador2:'2028-1'};
+ const key='ciudadPlan2027:'+ (localStorage.getItem('ciudadV2Current')||'principal');
+ let plan;try{plan=JSON.parse(localStorage.getItem(key)||'null')}catch{};if(!plan||typeof plan!=='object'||Array.isArray(plan))plan={...proposal};
+ const grid=document.getElementById('plan-grid'), summary=document.getElementById('plan-summary'),status=document.getElementById('plan-status');
+ function el(tag,txt,cls){const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e}
+ function save(){try{localStorage.setItem(key,JSON.stringify(plan));status.textContent='Plan guardado en este navegador.'}catch{status.textContent='No se pudo guardar el plan en este navegador.'}}
+ function render(){
+ const done=new Set(getCompletados()),pending=RAMOS_MALLA.filter(r=>!done.has(r.id)), byId=new Map(RAMOS_MALLA.map(r=>[r.id,r]));
+ const scheduled=pending.filter(r=>periods.includes(plan[r.id]));let available=new Set(done),warnings=0;
+ grid.replaceChildren();summary.replaceChildren();
+ for(const period of [...periods,'Sin planificar']){
+ const column=el('div',undefined,'plan-column'),courses=pending.filter(r=>period==='Sin planificar'?!periods.includes(plan[r.id]):plan[r.id]===period);
+ column.append(el('span',courses.length+' ramos','plan-kicker'),el('h3',period));
+ const valid=[];
+ for(const r of courses){
+ const item=el('div',undefined,'plan-course');item.append(el('strong',r.name));
+ const missing=r.prereq.filter(id=>!available.has(id));
+ if(period!=='Sin planificar'){if(missing.length){warnings++;item.append(el('small','Pendiente: '+missing.map(id=>byId.get(id)?.name||id).join(', '),'plan-warn'))}else{valid.push(r.id);item.append(el('small','Prerrequisitos previstos cumplidos','plan-ok'))}}
+ const select=el('select',undefined,'plan-select');select.setAttribute('aria-label','Semestre de '+r.name);
+ for(const p of ['Sin planificar',...periods]){const o=el('option',p);o.value=p==='Sin planificar'?'':p;select.append(o)}
+ select.value=periods.includes(plan[r.id])?plan[r.id]:'';
+ select.addEventListener('change',()=>{plan[r.id]=select.value;save();render()});item.append(select);column.append(item)
+ }
+ valid.forEach(id=>available.add(id));if(!courses.length)column.append(el('small','Sin asignaturas'));
+ grid.append(column)
+ }
+ const last=periods.filter(p=>scheduled.some(r=>plan[r.id]===p)).at(-1);
+ for(const [label,value] of [['Pendientes reales',pending.length],['Planificados',scheduled.length],['Alertas',warnings],['Fin proyectado',pending.length===0?'Completado':scheduled.length===pending.length&&!warnings?last:'Por definir']]){
+ const stat=el('div',undefined,'plan-stat');stat.append(el('span',label,'plan-kicker'),el('strong',String(value)));summary.append(stat)
+ }
+ }
+ document.getElementById('plan-reset').addEventListener('click',()=>{if(confirm('¿Restaurar solo el plan de semestres? Tus notas y malla no cambian.')){plan={...proposal};save();render()}});
+ document.querySelector('[data-tab="planificador"]').addEventListener('click',render);
+ render();
+})();
+</script><script>(()=>{const $=id=>document.getElementById(id);function renderHome(){const completed=new Set(getCompletados()),total=RAMOS_MALLA.length,done=RAMOS_MALLA.filter(r=>completed.has(r.id)).length,pct=total?Math.round(done/total*100):0;$('home-done').textContent=done;$('home-pending').textContent=total-done;$('home-percent').textContent=pct+'%';$('home-progress').style.width=pct+'%';let plan;try{plan=JSON.parse(localStorage.getItem('ciudadPlan2027:'+(localStorage.getItem('ciudadV2Current')||'principal'))||'null')}catch{};if(!plan||typeof plan!=='object')plan={fisicamoderna:'2027-1',cuantica1:'2027-1',termo:'2027-1',electrodinamica2:'2027-1',desafios:'2027-1'};const pending=RAMOS_MALLA.filter(r=>!completed.has(r.id));const period=['2027-1','2027-2','2028-1','2028-2'].find(p=>pending.some(r=>plan[r.id]===p));const courses=pending.filter(r=>period&&plan[r.id]===period);$('home-next').replaceChildren();for(const r of courses){const li=document.createElement('li');li.textContent=r.name;$('home-next').append(li)}$('home-next-note').textContent=period?period+' · '+courses.length+' ramos previstos, no inscritos.':'No hay ramos futuros planificados.'}document.querySelectorAll('[data-home-tab]').forEach(b=>b.addEventListener('click',()=>document.querySelector('.tab-btn[data-tab="'+b.dataset.homeTab+'"]')?.click()));document.querySelector('.tab-btn[data-tab="inicio"]').addEventListener('click',renderHome);renderHome();})();</script><script>(()=>{const draw=()=>{const host=document.getElementById('home-semesters');if(!host)return;host.replaceChildren();const done=new Set(getCompletados());const sems=[...new Set(RAMOS_MALLA.map(r=>r.sem))].sort((a,b)=>a-b);for(const s of sems){const courses=RAMOS_MALLA.filter(r=>r.sem===s),n=courses.filter(r=>done.has(r.id)).length;const cell=document.createElement('div');cell.className='uni-sem-cell';const small=document.createElement('small');small.textContent='SEMESTRE '+(typeof SEM_ROMANOS!=='undefined'?(SEM_ROMANOS[s]||s):s);const strong=document.createElement('strong');strong.textContent=n+' / '+courses.length;const track=document.createElement('div');track.className='uni-home-track';const bar=document.createElement('div');bar.style.width=(n/courses.length*100)+'%';track.append(bar);cell.append(small,strong,track);host.append(cell)}};document.querySelector('[data-tab="inicio"]').addEventListener('click',draw);draw()})();</script></body>
 </html>
