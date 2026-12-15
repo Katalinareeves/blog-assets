@@ -16,7 +16,9 @@
   .cafe-study-actions button{border:1px solid #aa87ac;background:#493a52;color:#f5e5ed;border-radius:7px;padding:9px 12px;cursor:pointer}
   .cafe-study-actions a{font-size:11px;color:#be8aaa}.cafe-study>small{flex-basis:100%;font-size:11px;opacity:.75}
   </style>
-</head>
+<style>
+.plan-head{display:flex;justify-content:space-between;gap:16px;align-items:end;flex-wrap:wrap;margin:16px 0 24px}.plan-head h2{font:500 clamp(28px,4vw,46px) Georgia,serif;margin:8px 0}.plan-head p,.plan-note{opacity:.75;font:13px/1.6 system-ui}.plan-action,.plan-select{font:inherit;color:inherit;background:transparent;border:1px solid var(--uni-accent,#b78cff);border-radius:7px;padding:8px}.plan-action{cursor:pointer}.plan-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:22px}.plan-stat,.plan-column{border:1px solid #9995;border-radius:12px;padding:16px;background:#8881}.plan-stat strong{display:block;font:28px Georgia,serif;margin:5px 0}.plan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:12px}.plan-column h3{font:22px Georgia,serif;margin:6px 0 16px}.plan-course{border-top:1px solid #9994;padding:12px 0;display:grid;gap:7px;font:14px system-ui}.plan-course small{font-size:11px;line-height:1.4;opacity:.8}.plan-course .plan-select{width:100%;font-size:12px}.plan-select option{color:#222;background:#eee}.plan-warn{color:#d58c55}.plan-ok{color:#79aa91}.plan-kicker{letter-spacing:.14em;font:11px system-ui;color:var(--uni-accent,#b78cff)}
+</style></head>
 
 <body class="ui">
 
@@ -58,7 +60,7 @@
     </div>
     <div class="uni-v2-stats" id="uni-progress-stats" aria-live="polite"></div>
   </section>
-  <nav class="tab-nav">
+  <nav class="tab-nav"><button class="tab-btn" data-tab="planificador"><span class="n">00</span>planificador</button>
     <button class="tab-btn" data-tab="accesos"><span class="n">01</span>accesos</button>
     <button class="tab-btn active" data-tab="malla"><span class="n">02</span>malla</button>
     <button class="tab-btn" data-tab="calificaciones"><span class="n">03</span>calificaciones</button>
@@ -67,7 +69,7 @@
     <button class="tab-btn" data-tab="estudio"><span class="n">06</span>estudio</button>
   </nav>
 
-<section class="panel hidden" id="panel-accesos">
+<section class="panel hidden" id="panel-planificador"><div class="plan-head"><div><span class="plan-kicker">UNIVERSIDAD / HORIZONTE ACADÉMICO</span><h2>El camino hacia el egreso.</h2><p>Simula semestres futuros sin cambiar tu malla real ni tus notas.</p></div><button class="plan-action" id="plan-reset" type="button">Restaurar propuesta 2027</button></div><div class="plan-summary" id="plan-summary"></div><div class="plan-grid" id="plan-grid"></div><p class="plan-note" id="plan-status" role="status"></p><p class="plan-note">Los prerrequisitos provienen de tu malla configurada. La oferta real, los créditos y las fechas de tesis requieren confirmación con la universidad. Los ramos previstos se consideran aprobados solo para simular el semestre siguiente. El plan se guarda en este navegador, por perfil.</p></section><section class="panel hidden" id="panel-accesos">
 
     <div class="section-heading">
       <span class="heading-mark">◆</span>
@@ -340,5 +342,43 @@
   try{const r=await window.CiudadCloud.download();status.textContent='Recuperados '+r.count+' registros';location.reload();}catch(e){status.textContent='No se pudo recuperar: '+e.message;}
  });
 })();
-</script><script src="../wellbeing.js?v=2"></script><script src="cafe-focus.js?v=1"></script></body>
+</script><script src="../wellbeing.js?v=2"></script><script src="cafe-focus.js?v=1"></script><script>
+(() => {
+ const periods=['2027-1','2027-2','2028-1','2028-2'];
+ const proposal={fisicamoderna:'2027-1',cuantica1:'2027-1',termo:'2027-1',electrodinamica2:'2027-1',desafios:'2027-1',cuantica2:'2027-2',mecanicaestadistica:'2027-2',labfisicamoderna:'2027-2',tesis1:'2027-2',electivo1:'2027-2',metodos3:'2028-1',electivo2:'2028-1',integrador2:'2028-1'};
+ const key='ciudadPlan2027:'+ (localStorage.getItem('ciudadV2Current')||'principal');
+ let plan;try{plan=JSON.parse(localStorage.getItem(key)||'null')}catch{};if(!plan||typeof plan!=='object'||Array.isArray(plan))plan={...proposal};
+ const grid=document.getElementById('plan-grid'), summary=document.getElementById('plan-summary'),status=document.getElementById('plan-status');
+ function el(tag,txt,cls){const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e}
+ function save(){try{localStorage.setItem(key,JSON.stringify(plan));status.textContent='Plan guardado en este navegador.'}catch{status.textContent='No se pudo guardar el plan en este navegador.'}}
+ function render(){
+ const done=new Set(getCompletados()),pending=RAMOS_MALLA.filter(r=>!done.has(r.id)), byId=new Map(RAMOS_MALLA.map(r=>[r.id,r]));
+ const scheduled=pending.filter(r=>periods.includes(plan[r.id]));let available=new Set(done),warnings=0;
+ grid.replaceChildren();summary.replaceChildren();
+ for(const period of [...periods,'Sin planificar']){
+ const column=el('div',undefined,'plan-column'),courses=pending.filter(r=>period==='Sin planificar'?!periods.includes(plan[r.id]):plan[r.id]===period);
+ column.append(el('span',courses.length+' ramos','plan-kicker'),el('h3',period));
+ const valid=[];
+ for(const r of courses){
+ const item=el('div',undefined,'plan-course');item.append(el('strong',r.name));
+ const missing=r.prereq.filter(id=>!available.has(id));
+ if(period!=='Sin planificar'){if(missing.length){warnings++;item.append(el('small','Pendiente: '+missing.map(id=>byId.get(id)?.name||id).join(', '),'plan-warn'))}else{valid.push(r.id);item.append(el('small','Prerrequisitos previstos cumplidos','plan-ok'))}}
+ const select=el('select',undefined,'plan-select');select.setAttribute('aria-label','Semestre de '+r.name);
+ for(const p of ['Sin planificar',...periods]){const o=el('option',p);o.value=p==='Sin planificar'?'':p;select.append(o)}
+ select.value=periods.includes(plan[r.id])?plan[r.id]:'';
+ select.addEventListener('change',()=>{plan[r.id]=select.value;save();render()});item.append(select);column.append(item)
+ }
+ valid.forEach(id=>available.add(id));if(!courses.length)column.append(el('small','Sin asignaturas'));
+ grid.append(column)
+ }
+ const last=periods.filter(p=>scheduled.some(r=>plan[r.id]===p)).at(-1);
+ for(const [label,value] of [['Pendientes reales',pending.length],['Planificados',scheduled.length],['Alertas',warnings],['Fin proyectado',pending.length===0?'Completado':scheduled.length===pending.length&&!warnings?last:'Por definir']]){
+ const stat=el('div',undefined,'plan-stat');stat.append(el('span',label,'plan-kicker'),el('strong',String(value)));summary.append(stat)
+ }
+ }
+ document.getElementById('plan-reset').addEventListener('click',()=>{if(confirm('¿Restaurar solo el plan de semestres? Tus notas y malla no cambian.')){plan={...proposal};save();render()}});
+ document.querySelector('[data-tab="planificador"]').addEventListener('click',render);
+ render();
+})();
+</script></body>
 </html>
