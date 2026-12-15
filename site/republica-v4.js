@@ -73,7 +73,7 @@ const buildings = [
     colorBase: '#c8b888', colorOscuro: '#b0a070', colorMoldura: '#d8c898',
     ventanas: [[10, 18], [50, 18], [90, 18], [10, 54], [50, 54], [90, 54], [10, 90], [50, 90], [90, 90]],
     anchoV: 28, altoV: 22, entrada: { x: 50, w: 30, h: 26 }, colV: '#1a2a40', cornisa: true,
-    href: '../scenes/universidad/index.html',
+    href: '/scenes/universidad/index.html?ui=2027',
   },
   {
     id: 'departamento', label: 'DEPTO.', href: '/scenes/departamento/index.html', entrada: {x:27,w:26,h:26}, type: 'moderna', x: 130, y: 0, w: 80, h: 130,
@@ -86,7 +86,7 @@ const buildings = [
     colorBase: '#d4c090', colorOscuro: '#bca870', colorMoldura: '#e4d0a0',
     ventanas: [[10, 16], [54, 16], [98, 16], [132, 16], [10, 52], [54, 52], [98, 52], [132, 52], [10, 88], [54, 88], [98, 88], [132, 88]],
     anchoV: 30, altoV: 24, entrada: { x: 65, w: 30, h: 28 }, colV: '#1a3050', cornisa: true,
-    href: '../scenes/biblioteca/index.html',
+    href: '/scenes/biblioteca/index.html',
   },
   {
     id: 'banco', label: 'BANCO', type: 'patrimonial', x: 370, y: 0, w: 100, h: 130,
@@ -107,7 +107,7 @@ const buildings = [
     colorBase: '#b8a878', colorOscuro: '#a09060', colorMoldura: '#c8b888',
     ventanas: [[10, 20], [48, 20], [10, 56], [48, 56], [10, 90], [48, 90]],
     anchoV: 22, altoV: 20, entrada: { x: 28, w: 24, h: 22 }, colV: '#182030', cornisa: false,
-    href: '../scenes/pphy/index.html',
+    href: '/scenes/pphy/index.html',
   },
 ];
 buildings.forEach(b => {
