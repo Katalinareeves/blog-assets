@@ -3,83 +3,78 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#11151d">
+<meta name="theme-color" content="#202b30">
 <title>Café República · La Ciudad</title>
-<link rel="stylesheet" href="../../ui.css">
-<link rel="stylesheet" href="cafe.css?v=5">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cafe.css?v=6">
 </head>
-<body class="ui">
-<header class="topbar">
- <div class="topbar-left">
-  <a href="/republica-preview.html?v=13" id="back-link">← la ciudad</a>
-  <span class="brand">LA CIUDAD <span class="brand-sep">/</span> <span class="brand-page">CAFÉ REPÚBLICA</span></span>
+<body>
+<header class="cafe-topbar">
+ <div class="topbar-inner">
+  <a class="back-city" href="/republica-preview.html?v=13">← <span>REPÚBLICA</span></a>
+  <div class="topbar-title"><span>LA CIUDAD</span><i>/</i><strong>CAFÉ REPÚBLICA</strong></div>
+  <nav class="topbar-nav" aria-label="Secciones del café">
+   <a href="#salon">Salón</a><a href="#carta">Carta</a><a href="#barra">Barra</a><a href="../amigos/index.html">Amigos</a>
+  </nav>
  </div>
- <nav class="topbar-right cafe-nav" aria-label="Navegación del café">
-  <a href="#salon">Salón</a><a href="#carta">Carta</a><a href="#barra">Barra</a><a href="../amigos/index.html">♡ Amigos</a>
- </nav>
 </header>
 <main id="scene-container">
- <section class="hero cafe-hero">
-  <div class="cafe-hero-copy">
-   <span class="eyebrow">REPÚBLICA · AV. REPÚBLICA</span>
-   <h1>Café <em>República</em></h1>
-   <p>Un local pequeño entre clases. Siéntate, conversa con Mila o tómate algo calentito antes de volver a la U.</p>
-  </div>
-  <aside class="cafe-hero-note"><span class="cafe-kicker">PUNTO DE ENCUENTRO</span><strong>Un café en el barrio.</strong><small>La ciudad sigue afuera; aquí puedes hacer una pausa.</small></aside>
+ <section class="masthead">
+  <div><span class="eyebrow">AVENIDA REPÚBLICA · SANTIAGO</span><h1>Café República</h1><p>Un local de barrio entre las fachadas antiguas de la avenida.</p></div>
+  <div class="open-sign"><span class="open-dot"></span><span>ABIERTO</span><small>desde temprano</small></div>
  </section>
- <section class="needs-panel card" aria-label="Bienestar de tu personaje">
-  <div class="need"><div class="need-heading"><span>HAMBRE</span><strong id="hunger-value">78%</strong></div><div class="need-track"><div id="hunger-bar" class="need-fill hunger"></div></div></div>
-  <div class="need"><div class="need-heading"><span>ENERGÍA</span><strong id="energy-value">74%</strong></div><div class="need-track"><div id="energy-bar" class="need-fill energy"></div></div></div>
-  <div class="need"><div class="need-heading"><span>ÁNIMO</span><strong id="mood-value">82%</strong></div><div class="need-track"><div id="mood-bar" class="need-fill mood"></div></div></div>
+
+ <section class="needs-strip" aria-label="Estado del personaje">
+  <div class="need"><div><span>HAMBRE</span><strong id="hunger-value">78%</strong></div><i><b id="hunger-bar"></b></i></div>
+  <div class="need"><div><span>ENERGÍA</span><strong id="energy-value">74%</strong></div><i><b id="energy-bar"></b></i></div>
+  <div class="need"><div><span>ÁNIMO</span><strong id="mood-value">82%</strong></div><i><b id="mood-bar"></b></i></div>
   <div id="focus-status" class="focus-status">Sin efecto de concentración</div>
  </section>
- <section class="scene-card card" id="salon">
-  <div class="scene-head">
-   <div class="scene-title"><span class="cafe-kicker">CAFÉ REPÚBLICA</span><strong>El salón</strong></div>
-   <div class="scene-tools">
-    <span id="status">WASD para caminar · E para interactuar</span>
-    <span class="cafe-online" id="cafe-online" role="status">♡ Individual</span>
-    <button id="cafe-wave" class="btn ghost small" type="button" title="Saludar a quienes estén en el café">👋 Saludar</button>
-    <button id="cafe-invite" class="btn ghost small" type="button">♡ Invitar</button>
-    <button id="sound-toggle" class="btn ghost small" type="button" aria-pressed="false" title="Activar sonido ambiental">♫ Ambiente: off</button>
+
+ <section class="scene-panel" id="salon">
+  <div class="scene-toolbar">
+   <div class="scene-heading"><span class="section-index">01</span><div><strong>El salón</strong><small>CAFÉ REPÚBLICA · INTERIOR</small></div></div>
+   <div class="scene-actions">
+    <span id="cafe-online" class="online-status" role="status">♡ Individual</span>
+    <button id="cafe-wave" type="button" class="quiet-btn" title="Saludar">Saludar</button>
+    <button id="cafe-invite" type="button" class="quiet-btn">Invitar</button>
+    <button id="sound-toggle" type="button" class="quiet-btn" aria-pressed="false">♫ Ambiente: off</button>
    </div>
   </div>
-  <div class="room">
-   <canvas id="cafe-scene" width="960" height="530" tabindex="0" aria-label="Interior del Café República. Camina con WASD o flechas; E para interactuar. Toca las mesas o la barra para interactuar."></canvas>
-   <div class="scene-note" id="scene-note" role="status">Acércate a la barra para atender pedidos.</div>
+  <div class="room-wrap">
+   <canvas id="cafe-scene" width="960" height="560" tabindex="0" aria-label="Interior del Café República. Camina con WASD o las flechas. Pulsa E para sentarte o acercarte a la barra. También puedes tocar el suelo para caminar."></canvas>
+   <div class="room-caption"><span id="scene-note">WASD para caminar · E para interactuar</span><span id="status">Explora el salón</span></div>
   </div>
-  <div class="instructions"><span>WASD / FLECHAS · caminar</span><span>E · interactuar</span><span>CLIC / TOQUE · barra y mesas</span><span>SENTARSE · mejora el ánimo</span></div>
+  <div class="scene-legend"><span><kbd>W A S D</kbd> caminar</span><span><kbd>E</kbd> interactuar</span><span>CLIC / TOQUE caminar o sentarse</span></div>
  </section>
- <section class="food-section card" id="carta" aria-label="Carta del café">
-  <div class="food-header"><div><span class="cafe-kicker">CARTA DEL BARRIO</span><h2>La carta</h2><p>Comer y tomar algo recupera tus necesidades. El beneficio de concentración dura 20 minutos.</p></div><span class="local-tag">CARTA DE PRUEBA · GRATIS</span></div>
-  <div class="food-grid" id="food-grid"></div>
-  <p class="food-feedback" id="food-feedback" role="status">No hay castigos por estar desconectada. El hambre, la energía y el ánimo bajan lentamente solo mientras juegas.</p>
- </section>
- <section class="below">
-  <div class="order-card card" id="orders">
-   <span id="barra" class="anchor-marker" aria-hidden="true"></span>
-   <div class="order-header">
-    <div><span class="cafe-kicker">MINIJUEGO · BARRA DEL CAFÉ</span><h2>La barra de Mila</h2><p>Prepara los pedidos de Mila. Cada acierto también te anima un poquito.</p></div>
-    <div class="stats"><div><small>ACERTADOS</small><strong id="orders-done">0</strong></div><div><small>RÉCORD</small><strong id="best">0</strong></div></div>
+
+ <section class="lower-grid">
+  <div class="menu-panel" id="carta">
+   <div class="panel-heading"><div><span class="section-index">02</span><div><strong>La carta</strong><small>ALGO RICO ANTES DE SEGUIR</small></div></div><span class="free-label">CARTA DE PRUEBA · GRATIS</span></div>
+   <p class="panel-intro">Pide algo en la barra o directamente desde la carta. Cada consumo recupera tus necesidades.</p>
+   <div class="food-grid" id="food-grid"></div>
+   <p class="fine-print" id="food-feedback" role="status">Las necesidades bajan lentamente mientras juegas; no hay penalización por desconectarte.</p>
+  </div>
+
+  <div class="order-panel" id="orders">
+   <div id="barra" class="anchor-point"></div>
+   <div class="panel-heading"><div><span class="section-index">03</span><div><strong>La barra de Mila</strong><small>PREPARA EL PEDIDO</small></div></div><div class="score"><span>ACERTADOS</span><b id="orders-done">0</b><span>RÉCORD</span><b id="best">0</b></div></div>
+   <div class="order-ticket">
+    <div class="ticket-top"><span>PEDIDO N.º <b id="order-number">1</b></span><span>CAFÉ REPÚBLICA</span></div>
+    <strong id="order-name">Latte de vainilla</strong><small id="order-detail">Elige los ingredientes y sirve el pedido.</small>
    </div>
-   <div class="ticket" id="ticket"><span class="cafe-kicker">PEDIDO N.º <span id="order-number">1</span></span><strong id="order-name">Latte de vainilla</strong><small id="order-detail">Elige los ingredientes y sirve el pedido</small></div>
    <div class="ingredients">
-    <div class="ingredient-group"><label for="base">Base</label><select id="base"><option value="espresso">Espresso</option><option value="tea">Té</option><option value="cocoa">Cacao</option></select></div>
-    <div class="ingredient-group"><label for="finish">Preparación</label><select id="finish"><option value="milk">Leche</option><option value="water">Agua</option><option value="foam">Espuma</option></select></div>
-    <div class="ingredient-group"><label for="flavor">Toque final</label><select id="flavor"><option value="vanilla">Vainilla</option><option value="cinnamon">Canela</option><option value="chocolate">Chocolate</option><option value="none">Sin extra</option></select></div>
+    <label>BASE<select id="base"><option value="espresso">Espresso</option><option value="tea">Té</option><option value="cocoa">Cacao</option></select></label>
+    <label>PREPARACIÓN<select id="finish"><option value="milk">Leche</option><option value="water">Agua</option><option value="foam">Espuma</option></select></label>
+    <label>TOQUE FINAL<select id="flavor"><option value="vanilla">Vainilla</option><option value="cinnamon">Canela</option><option value="chocolate">Chocolate</option><option value="none">Sin extra</option></select></label>
    </div>
-   <div class="order-footer"><button id="serve" class="btn" type="button">Servir pedido ↗</button><span id="feedback" role="status">Cada bebida tiene su propia receta.</span></div>
+   <div class="serve-row"><button id="serve" type="button" class="serve-btn">Servir pedido ↗</button><span id="feedback" role="status">Cada bebida tiene su propia receta.</span></div>
   </div>
-  <aside class="side-card card">
-   <span class="cafe-kicker">UN RATO TRANQUILO</span><h2>Después de clases.</h2>
-   <p>Acércate a las mesas, siéntate y recupera un poquito de ánimo. Aquí no hay apuro.</p>
-   <div class="little-note"><span>✦</span><div><strong>Un café sin apuro</strong><small>Las necesidades se guardan en este dispositivo y aparecen también en República.</small></div></div>
-   <a href="/republica-preview.html?v=13" class="back-link">Volver a pasear por República ↗</a>
-  </aside>
  </section>
+ <footer class="cafe-footer"><span>CAFÉ REPÚBLICA</span><span>AV. REPÚBLICA · LA CIUDAD</span><a href="/republica-preview.html?v=13">Volver a la avenida ↗</a></footer>
 </main>
 <script src="../wellbeing.js?v=2"></script>
-<script src="cafe.js?v=4"></script>
+<script src="cafe.js?v=6"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.94.1"></script>
 <script src="cafe-online.js?v=1"></script>
 </body>
