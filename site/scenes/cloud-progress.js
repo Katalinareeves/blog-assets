@@ -3,7 +3,7 @@ const SB_URL='https://mqjprleqctafnhokxcyk.supabase.co';
 const SB_KEY='sb_publishable_i9HKZXTtwrm709JyZ33rcg_OMe5oMp7';
 const FLAG='ciudadCloudAutoEnabled';
 const FIXED=new Set(['mallaFisica','ramosEnCurso','calificacionesUniversidad','agendaUniversidad','ciudadHorarioPersonal','ciudadV2Profiles','ciudadV2Current','ciudadPersonaje','ciudadModoNoche','ciudadAtelierV3','ciudadRoomV5','ciudadGachaMissions','libraryCustomBooks','pphyCapitulosLeidos']);
-const PREFIXES=['ciudadV2Snapshot:','libraryProgress_','libraryStatus_','libraryTotal_','pphyCapituloLeido_'];
+const PREFIXES=['ciudadPlan2027:','ciudadV2Snapshot:','libraryProgress_','libraryStatus_','libraryTotal_','pphyCapituloLeido_'];
 // Moneda, inventario y recompensas se migrarán a transacciones de servidor, no a un snapshot manipulable.
 const allowed=k=>FIXED.has(k)||PREFIXES.some(p=>k.startsWith(p));
 let client=null, current=null, dirty=false, busy=false, timer=null;
@@ -15,13 +15,13 @@ function validate(snapshot){if(!snapshot||typeof snapshot!=='object'||Array.isAr
  const entries=Object.entries(snapshot);if(entries.length>450)throw Error('Demasiados registros en la copia.');let size=0;for(const [k,v] of entries){if(!allowed(k)||typeof v!=='string'||v.length>140000)throw Error('Registro inválido: '+k);size+=k.length+v.length;}if(size>300000)throw Error('La copia excede el tamaño permitido.');return snapshot;}
 async function requireUser(){if(!client)throw Error('No cargó Supabase.');const {data,error}=await client.auth.getUser();if(error||!data?.user)throw Error('Inicia sesión desde Mi cuenta para sincronizar.');current=data.user;state.signedIn=true;emit();return current;}
 async function remote(){const user=await requireUser();const {data,error}=await client.from('ciudad_progress').select('snapshot,revision,updated_at').eq('user_id',user.id).maybeSingle();if(error)throw error;return data;}
-async function upload(){if(busy)throw Error('Hay otra sincronización en curso.');busy=true;try{const user=await requireUser();const snapshot=validate(collect());if(!Object.keys(snapshot).length)throw Error('No hay progreso personal para subir.');
+async function upload(){if(busy)throw Error('Hay otra sincronización en curso.');busy=true;try{const user=await requireUser();const previous=await remote();const snapshot=validate({...Object.fromEntries(Object.entries(previous?.snapshot||{}).filter(([k])=>k.startsWith('ciudadPlan2027:'))),...collect()});if(!Object.keys(snapshot).length)throw Error('No hay progreso personal para subir.');
  const {error}=await client.from('ciudad_progress').upsert({user_id:user.id,snapshot,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(error)throw error;dirty=false;state.lastSaved=new Date().toISOString();state.status='Progreso guardado en nube';emit();return {count:Object.keys(snapshot).length};}
  finally{busy=false;}}
 async function download(){if(busy)throw Error('Hay otra sincronización en curso.');busy=true;try{const r=await remote();if(!r?.snapshot||!Object.keys(r.snapshot).length)throw Error('Tu cuenta aún no tiene un respaldo del progreso.');const snap=validate(r.snapshot);
  const backup=JSON.stringify(collect());localStorage.setItem('ciudadCloudBackupBeforeRestore',backup);
  // Restore only allowed keys; older browser-only values remain in other systems.
- Object.keys(localStorage).filter(allowed).forEach(k=>localStorage.removeItem(k));
+ Object.keys(localStorage).filter(k=>allowed(k)&&(!k.startsWith('ciudadPlan2027:')||Object.hasOwn(snap,k))).forEach(k=>localStorage.removeItem(k));
  for(const [k,v] of Object.entries(snap))localStorage.setItem(k,v);
  state.status='Progreso recuperado';state.lastSaved=r.updated_at;emit();return {count:Object.keys(snap).length};}
  finally{busy=false;}}
