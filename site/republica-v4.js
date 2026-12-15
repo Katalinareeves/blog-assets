@@ -230,8 +230,41 @@ function paintRepublica(c){
  });
  function tree(x,y,seed){O(x+6,y+1,19,4,night?'#30363b':'#8f9280');R(x-2,y-32,4,32,night?'#494039':'#75634b');for(let k=0;k<24;k++){const a=k*2.399+seed,rr=4+(k%7)*2.3;O(x+Math.cos(a)*rr,y-35+Math.sin(a)*rr*.8,7+(k%4)*1.6,6+(k%3),night?['#34463e','#3f5345','#4b5b48'][k%3]:['#697e55','#829365','#98a475','#566b49'][k%4]);}}
  function lamp(x,y){R(x-1,y-42,2,42,night?'#292c32':'#46504b');R(x-3,y-2,6,3,'#444b43');P([[x-4,y-43],[x+4,y-43],[x+3,y-34],[x-3,y-34]],night?'#efc989':'#d9d1b6');P([[x-6,y-43],[x,y-48],[x+6,y-43]],'#444b43');if(night){const g=c.createRadialGradient(x,y-39,2,x,y-39,31);g.addColorStop(0,'#f7ca8855');g.addColorStop(1,'#f7ca8800');c.fillStyle=g;c.fillRect(x-31,y-70,62,62);}}
- for(const x of [82,307,419,631,794,930])tree(x,143,x);for(const x of [45,200,380,610,820,930])tree(x,458,x+1);for(const x of [16,149,339,550,745,945])lamp(x,144);for(const x of [115,300,550,730,900])lamp(x,449);
- for(const x of [240,680]){R(x,434,29,4,night?'#53483e':'#987a59');R(x,427,29,4,night?'#53483e':'#987a59');R(x+3,438,2,7,'#454c45');R(x+24,438,2,7,'#454c45');}
+ for(const x of [82,307,419,631,794,930])tree(x,143,x);
+ for(const x of [45,200,380,610,820,930])tree(x,458,x+1);
+ for(const x of [16,149,339,550,745,945])lamp(x,144);
+ for(const x of [115,300,550,730,900])lamp(x,449);
+
+ // Bancas públicas: madera gastada y estructura metálica, sin colores saturados.
+ function bench(x,y){
+  const wood=night?'#55443d':'#92704f',woodLight=night?'#6c5547':'#b08b62',metal=night?'#39404a':'#4c514b';
+  O(x+16,y+13,19,2,night?'#171a22':'#7c786d');
+  R(x+3,y-7,26,3,wood);R(x+3,y-3,26,3,woodLight);R(x+2,y+2,28,4,wood);
+  R(x+5,y+5,2,8,metal);R(x+25,y+5,2,8,metal);
+  L(x+5,y+8,x+27,y+8,night?'#222a31':'#6d624e',.8);
+ }
+ // Basureros metálicos compactos, con tapa y abertura frontal.
+ function trashBin(x,y){
+  const body=night?'#46504e':'#69736b',lid=night?'#303b3b':'#4e5a53';
+  O(x+5,y+15,8,2,night?'#151922':'#77766d');
+  R(x+1,y+3,9,12,body);R(x,y+1,11,3,lid);
+  R(x+2,y+5,7,1,night?'#879087':'#aeb2a4');
+  R(x+3,y+8,5,4,night?'#283332':'#46534c');
+  R(x+4,y+15,3,1,lid);
+ }
+ // Jardineras bajas de hormigón con vegetación contenida.
+ function planter(x,y){
+  const stone=night?'#4a4850':'#99988b',rim=night?'#69616a':'#b8b5a5',soil=night?'#292b2a':'#554c3c';
+  O(x+16,y+12,18,2,night?'#151922':'#77766d');
+  R(x,y+4,32,8,stone);R(x-1,y+2,34,3,rim);R(x+2,y+4,28,2,soil);
+  P([[x+4,y+5],[x+7,y-2],[x+10,y+5]],night?'#435744':'#6e8558');
+  P([[x+10,y+5],[x+14,y-4],[x+18,y+5]],night?'#52684e':'#849568');
+  P([[x+18,y+5],[x+22,y-2],[x+26,y+5]],night?'#3d5948':'#71885b');
+  O(x+7,y+3,2,2,night?'#5d7657':'#9ba875');O(x+23,y+3,2,2,night?'#4c684c':'#87996a');
+ }
+ bench(240,426);bench(480,426);
+ planter(112,438);planter(760,438);
+ trashBin(330,436);trashBin(870,436);
  R(20,154,88,13,night?'#39434a':'#556c61');c.font='bold 8px Georgia';c.fillStyle='#e0d9bd';c.fillText('AV. REPÚBLICA',26,163);
 }
 function drawOriginalDistrict() {
